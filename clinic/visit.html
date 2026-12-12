@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>موعدي · عيادات رونق</title>
+<meta name="theme-color" content="#0b3b4a">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b2a36;--deep:#0b3b4a;--teal:#0e9f8e;--mint:#e7f7f4;--bg:#f7fbfa;--line:#dbe9e6;--mute:#5b7480;--bad:#d33;--warn:#d9a400}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+button,input,a{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+nav{background:#fff;border-bottom:1px solid var(--line)}
+nav .w{max-width:560px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;color:var(--deep);text-decoration:none}
+.brand svg{width:30px;height:30px}
+.lang{margin-inline-start:auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-weight:700;color:var(--deep);min-height:40px}
+main{max-width:560px;margin:0 auto;padding:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:14px}
+h1{font-size:24px;margin:0 0 4px;color:var(--deep)}
+.mute{color:var(--mute)}
+.fl{display:block;margin:12px 0}.fl span{display:block;font-weight:600;margin-bottom:6px}
+.fl input{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px}
+.fl input:focus{border-color:var(--teal);outline:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:12px 18px;font-weight:600;min-height:50px;text-decoration:none;width:100%}
+.b1{background:var(--teal);color:#fff}.b2{background:#fff;color:var(--deep);border:1.5px solid var(--line)}.b3{background:none;color:var(--bad);border:1.5px solid var(--bad)}
+.err{color:var(--bad);font-weight:600;min-height:1.4em;margin:6px 0}
+.mine{display:grid;gap:8px;margin-top:10px}
+.mine a{display:flex;justify-content:space-between;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;color:var(--ink);text-decoration:none}
+.mine a small{color:var(--mute)}
+.doc{display:flex;gap:12px;align-items:center}
+.av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:22px;flex:none}
+.rows div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.rows div:last-child{border:0}.rows span{color:var(--mute)}
+.live{text-align:center;padding:26px 20px}
+.live .ic{font-size:54px;line-height:1}
+.live h2{margin:10px 0 4px;font-size:24px;color:var(--deep)}
+.live .big{font-size:46px;font-weight:700;color:var(--teal);line-height:1.1;margin:8px 0}
+.pill{display:inline-block;background:var(--mint);color:#0b7d70;border-radius:999px;padding:3px 14px;font-weight:700;font-size:14px}
+.pill.w{background:#fff3d6;color:#8a6d1f}.pill.x{background:#fde2e2;color:var(--bad)}
+.acts{display:grid;gap:10px}
+.note{font-size:13.5px;color:var(--mute);text-align:center;margin:8px 0 0}
+.demo{font-size:13px;color:var(--mute);background:#fff8e6;border:1px solid #f1dfb0;border-radius:12px;padding:8px 12px}
+.ring{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;animation:rb .9s infinite alternate;color:#fff;text-align:center}
+@keyframes rb{from{background:#0e9f8e}to{background:#0b6f64}}
+.ring .bell{font-size:86px;animation:bz .9s infinite}
+@keyframes bz{0%,80%,100%{transform:none}85%{transform:rotate(-14deg)}92%{transform:rotate(14deg)}}
+.ring h2{font-size:clamp(32px,9vw,46px);margin:8px 0}
+.ring p{font-size:22px;margin:4px 0}
+.ring .rm{display:inline-block;background:#fff3;border-radius:16px;padding:6px 22px;font-size:30px;font-weight:700;margin:10px 0}
+.ring button{margin-top:22px;background:#fff;color:#0b6f64;border:0;border-radius:16px;padding:14px 34px;font-size:20px;font-weight:700;min-height:56px}
+.stars{display:flex;gap:4px;justify-content:center;font-size:34px;color:#f5b301}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0b3b4a"/><path d="M20 9c5 6 9 9 9 14a9 9 0 0 1-18 0c0-5 4-8 9-14z" fill="#14b8a6"/><path d="M20 15c2.5 3.5 4.5 5.4 4.5 8.2A4.5 4.5 0 0 1 20 27.7" fill="none" stroke="#e7f7f4" stroke-width="2" stroke-linecap="round"/></svg><span id="bn">رونق</span></a><button class="lang" id="lang">EN</button></div></nav>
+<main id="main"></main>
+<div class="ring" id="ring" hidden role="alertdialog" aria-labelledby="rgT"><div><div class="bell">🔔</div><h2 id="rgT"></h2><div class="rm" id="rgRoom"></div><p id="rgDoc"></p><button id="rgOk"></button></div></div>
+
+<script src="data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L=0;try{L=localStorage.getItem('rawnaq-lang')==='en'?1:0}catch(e){}
+const w=(a,e)=>L?e:a,svc=id=>SVCS.find(s=>s.id===id),doc=id=>DOCS.find(d=>d.id===id),nm=o=>L&&o.en?o.en:o.name;
+const q=new URLSearchParams(location.search);let no=q.get('no')||'',ph=(q.get('ph')||'').replace(/\D/g,'');
+let actx,wl,ringT,lastSt=null,rung=false,alertsOn=false;
+
+function tone(){if(!actx)return;let t=actx.currentTime;for(const f of [880,1175,1568,1175]){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.6,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.25);t+=.26}}
+async function enableAlerts(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();await actx.resume()}catch(e){}try{wl=await navigator.wakeLock.request('screen')}catch(e){}alertsOn=true;tone();draw()}
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&alertsOn){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}});
+function ring(bk){if(!$('ring').hidden)return;const d=doc(bk.doc);$('rgT').textContent=w('تفضّل، دورك الحين','It\'s your turn now');$('rgRoom').textContent=w(`غرفة ${d.room}`,`Room ${d.room}`);$('rgDoc').textContent=nm(d);$('rgOk').textContent=w('في الطريق 👍','On my way 👍');
+$('ring').hidden=false;$('rgOk').focus();let n=0;const go=()=>{tone();navigator.vibrate&&navigator.vibrate([400,200,400]);document.title=(n%2?'🔔 ':'')+w('دورك الحين','Your turn');if(++n>30)stop()};go();ringT=setInterval(go,1700)}
+function stop(){clearInterval(ringT);$('ring').hidden=true;document.title=w('موعدي · عيادات رونق','My visit · Rawnaq')}
+$('rgOk').onclick=stop;
+
+function lookup(err){const mine=loadDemo().bookings.filter(b=>b.st!=='ملغي').slice(-5).reverse();
+$('main').innerHTML=`<div class="card"><h1>${w('موعدي','My visit')}</h1><p class="mute">${w('اكتب رقم الحجز ورقم جوالك عشان تشوف موعدك وتتابعه.','Enter your booking number and mobile to view and track your visit.')}</p>
+<form id="lf" novalidate><label class="fl"><span>${w('رقم الحجز','Booking no.')}</span><input id="lNo" placeholder="R-12345" dir="ltr" value="${esc(no)}"></label><label class="fl"><span>${w('رقم الجوال','Mobile')}</span><input id="lPh" inputmode="tel" placeholder="05xxxxxxxx" dir="ltr"></label>
+<p class="err" role="alert">${err||''}</p><button class="btn b1">${w('اعرض موعدي','Show my visit')}</button></form>
+${mine.length?`<p class="mute" style="margin:16px 0 0">${w('مواعيدك على هالجهاز:','Your bookings on this device:')}</p><div class="mine">${mine.map(b=>`<a href="?no=${b.no}&ph=${b.phone.slice(-4)}"><span><b>${esc(nm(svc(b.svc)))}</b><br><small>${dayLabelL(b.date,L)} · ${t12L(b.time,L)}</small></span><small dir="ltr">${b.no}</small></a>`).join('')}</div>`:''}</div>
+<p class="demo">${w('نموذج تجريبي من ركن: الحجوزات محفوظة على هالجهاز بس.','A Rukn demo: bookings are saved on this device only.')}</p>`;
+$('lf').onsubmit=e=>{e.preventDefault();const n=$('lNo').value.trim().toUpperCase(),p=$('lPh').value.replace(/\D/g,'');const b=findBooking(n);
+if(!b||b.phone.slice(-4)!==p.slice(-4)||p.length<4){lookup(w('ما لقينا حجز بهالبيانات','No booking matches these details'));return}location.search=`?no=${n}&ph=${p.slice(-4)}`}}
+
+function draw(){const bk=findBooking(no);if(!bk||bk.phone.slice(-4)!==ph){lookup(no?w('ما لقينا هالحجز','Booking not found'):'');return}
+const s=svc(bk.svc),d=doc(bk.doc),st=loadDemo().st[bk.no]||bk.st,today=bk.date===ymd(new Date()),when=new Date(bk.date+'T'+bk.time),ms=when-new Date();
+if(st==='عند الطبيب'&&lastSt&&lastSt!=='عند الطبيب'&&!rung){rung=true;ring(bk)}lastSt=st;
+let live='';
+if(st==='ملغي')live=`<div class="ic">🗓️</div><h2>${w('انلغى الموعد','Visit cancelled')}</h2><p class="mute">${w('تقدر تحجز موعد جديد بأي وقت.','You can book a new visit anytime.')}</p><a class="btn b1" href="index.html">${w('احجز موعد جديد','Book a new visit')}</a>`;
+else if(st==='انتهى')live=`<div class="ic">💚</div><h2>${w('شكرًا لزيارتك','Thanks for visiting')}</h2><p class="mute">${w('نتمنى لك الصحة. لو تجربتك عجبتك، تقييمك يفرق معنا كثير.','We hope you feel great. If you enjoyed your visit, a review means a lot.')}</p><div class="stars" aria-hidden="true">★★★★★</div><a class="btn b1" href="${CLINIC.review}" target="_blank" rel="noopener" style="margin-top:12px">${w('⭐ قيّمنا على قوقل','⭐ Review us on Google')}</a>`;
+else if(st==='عند الطبيب')live=`<div class="ic">🩺</div><h2>${w('دورك الحين','It\'s your turn')}</h2><div class="big">${w(`غرفة ${d.room}`,`Room ${d.room}`)}</div><span class="pill">${esc(nm(d))}</span>`;
+else if(st==='وصل'){const qi=queueInfo(bk);live=`<div class="ic">🪑</div><h2>${w('أنت في الانتظار','You\'re checked in')}</h2><div class="big">${qi.ahead?w(`قدامك ${qi.ahead}`,`${qi.ahead} ahead`):w('أنت التالي','You\'re next')}</div><span class="pill w">${qi.busy?w('الطبيب مع مريض الحين','Doctor is with a patient'):w('بيناديك الطبيب قريب','The doctor will call you soon')}</span>
+${alertsOn?`<p class="note">🔔 ${w('التنبيه شغّال: خلّ الصفحة مفتوحة، وبيرن جوالك أول ما يجي دورك.','Alerts on: keep this page open, your phone will ring when it\'s your turn.')}</p>`:`<button class="btn b1" id="al" style="margin-top:14px">🔔 ${w('نبّهني لما يجي دوري','Alert me when it\'s my turn')}</button>`}`}
+else{const hrs=Math.floor(ms/36e5),dd=Math.floor(hrs/24);
+live=`<div class="ic">📅</div><h2>${w('موعدك مؤكد','Your visit is confirmed')}</h2><div class="big" style="font-size:34px">${ms<0?w('وقت موعدك الحين','It\'s time'):dd>=1?w(`بعد ${arN(dd,'يوم','يومين','أيام')}`,`In ${dd} day${dd>1?'s':''}`):hrs>=1?w(`بعد ${arN(hrs,'ساعة','ساعتين','ساعات')}`,`In ${hrs} h`):w(`بعد ${Math.max(1,Math.round(ms/6e4))} دقيقة`,`In ${Math.max(1,Math.round(ms/6e4))} min`)}</div>
+${today?`<button class="btn b1" id="ci" style="margin-top:12px">✋ ${w('وصلت العيادة','I\'ve arrived')}</button><p class="note">${w('اضغطها لما توصل، وبنبلّغ الاستقبال ونحطك في الطابور.','Tap when you arrive and we\'ll check you in.')}</p>`:`<span class="pill">${w('بيطلع لك زر "وصلت العيادة" يوم موعدك','An "I\'ve arrived" button appears on the day')}</span>`}`}
+const can=st==='مؤكد';
+$('main').innerHTML=`<div class="card live">${live}</div>
+<div class="card"><div class="doc"><span class="av" style="background:${d.color}">${L?d.en.split(' ')[1][0]:d.ini}</span><div><b>${esc(nm(d))}</b><div class="mute" style="font-size:14px">${esc(L?d.title_en:d.title)}</div></div></div>
+<div class="rows" style="margin-top:12px"><div><span>${w('رقم الحجز','Booking no.')}</span><b dir="ltr">${bk.no}</b></div><div><span>${w('الخدمة','Service')}</span><b>${esc(nm(s))}</b></div><div><span>${w('الموعد','When')}</span><b>${dayLabelL(bk.date,L)} · ${t12L(bk.time,L)}</b></div><div><span>${w('الغرفة','Room')}</span><b>${d.room}</b></div></div></div>
+<div class="acts">${can?`<a class="btn b2" href="index.html?resched=${bk.no}&ph=${ph}">🔁 ${w('غيّر الموعد','Reschedule')}</a><button class="btn b3" id="cx">${w('إلغاء الموعد','Cancel visit')}</button>`:''}
+<a class="btn b2" href="${CLINIC.map}" target="_blank" rel="noopener">📍 ${w('موقع العيادة','Clinic location')}</a><a class="btn b2" href="https://wa.me/${CLINIC.wa}" target="_blank" rel="noopener">💬 ${w('تواصل معنا','Contact us')}</a></div>
+<p class="demo" style="margin-top:14px">${w('نموذج: افتح <a href="reception.html" target="_blank">شاشة الاستقبال</a> (1234) واضغط "وصل" ثم "دخّله"، وشوف هالصفحة كيف تتغير وترن.','Demo: open the <a href="reception.html" target="_blank">reception screen</a> (1234), tap "Arrived" then "Call in", and watch this page update and ring.')}</p>`;
+$('al')&&($('al').onclick=enableAlerts);
+$('ci')&&($('ci').onclick=()=>{updBooking(bk.no,b=>{b.st='وصل';b.self=Date.now()});enableAlerts()});
+$('cx')&&($('cx').onclick=()=>{if(!confirm(w('متأكد تبي تلغي موعدك؟ بيرجع الوقت متاح لغيرك.','Cancel this visit? The slot will be freed for others.')))return;updBooking(bk.no,b=>{b.st='ملغي';b.cx=Date.now()});draw()})}
+
+$('lang').onclick=()=>{L=1-L;try{localStorage.setItem('rawnaq-lang',L?'en':'ar')}catch(e){}apply()};
+function apply(){document.documentElement.lang=L?'en':'ar';document.documentElement.dir=L?'ltr':'rtl';$('lang').textContent=L?'عربي':'EN';$('bn').textContent=w('رونق','Rawnaq');document.title=w('موعدي · عيادات رونق','My visit · Rawnaq');no?draw():lookup()}
+window.addEventListener('storage',e=>{if(e.key===LS&&no)draw()});setInterval(()=>{if(no)draw()},3000);
+apply();
+}
+</script>
+</body>
+</html>

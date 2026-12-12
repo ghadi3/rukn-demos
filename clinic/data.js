@@ -1,5 +1,5 @@
 // بيانات عيادات رونق (نموذج تجريبي من ركن): الأسماء والأسعار والمواعيد تجريبية
-const CLINIC = { name: 'عيادات رونق', en: 'Rawnaq Clinics', addr_en: 'Al Nakheel, King Fahd Road', wa: '966507409049', phone: '0507409049', addr: 'حي النخيل، طريق الملك فهد', map: 'https://maps.google.com/?q=18.2164,42.5053' };
+const CLINIC = { review: 'https://maps.google.com/?q=18.2164,42.5053', name: 'عيادات رونق', en: 'Rawnaq Clinics', addr_en: 'Al Nakheel, King Fahd Road', wa: '966507409049', phone: '0507409049', addr: 'حي النخيل، طريق الملك فهد', map: 'https://maps.google.com/?q=18.2164,42.5053', review: 'https://maps.google.com/?q=18.2164,42.5053' };
 
 const DEPTS = [
   { id: 'dent', name: 'الأسنان', en: 'Dental', icon: '🦷' },
@@ -7,10 +7,10 @@ const DEPTS = [
 ];
 
 const DOCS = [
-  { id: 'd1', dept: 'dent', name: 'د. سارة العتيبي', en: 'Dr. Sarah Alotaibi', title: 'أخصائية تجميل الأسنان', title_en: 'Cosmetic Dentistry Specialist', exp: 9, ini: 'س', color: '#0e9f8e' },
-  { id: 'd2', dept: 'dent', name: 'د. فهد القحطاني', en: 'Dr. Fahad Alqahtani', title: 'استشاري تقويم الأسنان', title_en: 'Orthodontics Consultant', exp: 14, ini: 'ف', color: '#2563eb' },
-  { id: 'd3', dept: 'derm', name: 'د. ريم الشهري', en: 'Dr. Reem Alshehri', title: 'استشارية الأمراض الجلدية', title_en: 'Dermatology Consultant', exp: 12, ini: 'ر', color: '#c2417a' },
-  { id: 'd4', dept: 'derm', name: 'د. خالد الزهراني', en: 'Dr. Khalid Alzahrani', title: 'أخصائي الليزر والتجميل غير الجراحي', title_en: 'Laser & Non-surgical Aesthetics Specialist', exp: 8, ini: 'خ', color: '#b7791f' }
+  { id: 'd1', dept: 'dent', name: 'د. سارة العتيبي', en: 'Dr. Sarah Alotaibi', title: 'أخصائية تجميل الأسنان', title_en: 'Cosmetic Dentistry Specialist', exp: 9, ini: 'س', color: '#0e9f8e', room: 1, room: 1 },
+  { id: 'd2', dept: 'dent', name: 'د. فهد القحطاني', en: 'Dr. Fahad Alqahtani', title: 'استشاري تقويم الأسنان', title_en: 'Orthodontics Consultant', exp: 14, ini: 'ف', color: '#2563eb', room: 2, room: 2 },
+  { id: 'd3', dept: 'derm', name: 'د. ريم الشهري', en: 'Dr. Reem Alshehri', title: 'استشارية الأمراض الجلدية', title_en: 'Dermatology Consultant', exp: 12, ini: 'ر', color: '#c2417a', room: 3, room: 3 },
+  { id: 'd4', dept: 'derm', name: 'د. خالد الزهراني', en: 'Dr. Khalid Alzahrani', title: 'أخصائي الليزر والتجميل غير الجراحي', title_en: 'Laser & Non-surgical Aesthetics Specialist', exp: 8, ini: 'خ', color: '#b7791f', room: 4, room: 4 }
 ];
 
 const SVCS = [
@@ -61,3 +61,29 @@ const EN_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function dayLabelL(s, en) { if (!en) return dayLabel(s); const d = new Date(s + 'T12:00'); return `${EN_DAYS[d.getDay()]} ${d.getDate()} ${EN_MONTHS[d.getMonth()]}`; }
 function t12L(t, en) { if (!en) return t12(t); let [h, m] = t.split(':').map(Number); const ap = h < 12 ? 'AM' : 'PM'; h = h % 12 || 12; return `${h}:${pad(m)} ${ap}`; }
+
+// كل مواعيد يوم معيّن (الوهمية والمحجوزة من الموقع) مع آخر حالة لكل موعد
+function dayAppts(date) {
+  const D = loadDemo(), out = [];
+  for (const d of DOCS) for (const t of slotsFor()) if (fakeBooked(date, d.id, t)) { const a = fakeAppt(date, d.id, t); a.st = D.st[a.no] || a.st; out.push(a); }
+  for (const b of D.bookings) if (b.date === date) out.push({ ...b, st: D.st[b.no] || b.st });
+  return out.sort((a, b) => a.time.localeCompare(b.time) || a.doc.localeCompare(b.doc));
+}
+function findBooking(no) { const D = loadDemo(), b = D.bookings.find(x => x.no === no); return b ? { ...b, st: D.st[b.no] || b.st } : null; }
+// كم مريض قدامك عند نفس الطبيب
+function queueAhead(b) {
+  const list = dayAppts(b.date).filter(a => a.doc === b.doc && a.no !== b.no);
+  return list.filter(a => a.st === 'وصل' && a.time <= b.time).length + (list.some(a => a.st === 'عند الطبيب') ? 1 : 0);
+}
+
+function updBooking(no, f) { const D = loadDemo(), b = D.bookings.find(x => x.no === no); if (!b) return null; f(b); if (b.st) D.st[no] = b.st; saveDemo(D); return b; }
+// مكانك في الطابور: كم مريض واصل قبلك عند نفس الطبيب، وهل الطبيب مشغول
+function queueInfo(bk) { const D = loadDemo(), stOf = a => D.st[a.no] || a.st; const all = [];
+  for (const t of slotsFor()) if (fakeBooked(bk.date, bk.doc, t)) all.push(fakeAppt(bk.date, bk.doc, t));
+  for (const b of D.bookings) if (b.date === bk.date && b.doc === bk.doc) all.push(b);
+  const ahead = all.filter(a => a.no !== bk.no && stOf(a) === 'وصل' && a.time <= bk.time).length;
+  const busy = all.some(a => a.no !== bk.no && stOf(a) === 'عند الطبيب');
+  return { ahead, busy }; }
+
+// صيغة العدد بالعربي: ساعة، ساعتين، 3 ساعات، 11 ساعة
+function arN(n, one, two, few) { return n === 1 ? one : n === 2 ? two : n <= 10 ? `${n} ${few}` : `${n} ${one}`; }

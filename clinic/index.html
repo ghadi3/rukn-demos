@@ -193,7 +193,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <body>
 <nav><div class="wrap">
 <a class="brand" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0b3b4a"/><path d="M20 9c5 6 9 9 9 14a9 9 0 0 1-18 0c0-5 4-8 9-14z" fill="#14b8a6"/><path d="M20 15c2.5 3.5 4.5 5.4 4.5 8.2A4.5 4.5 0 0 1 20 27.7" fill="none" stroke="#e7f7f4" stroke-width="2" stroke-linecap="round"/></svg>رونق</a>
-<div class="links"><a href="#services" data-t="nS">الخدمات</a><a href="#offers" data-t="nO">العروض</a><a href="#doctors" data-t="nD">الأطباء</a><a href="#reviews" data-t="nR">التجارب</a><a href="#visit" data-t="nV">الموقع والدوام</a></div>
+<div class="links"><a href="#services" data-t="nS">الخدمات</a><a href="#offers" data-t="nO">العروض</a><a href="#doctors" data-t="nD">الأطباء</a><a href="#reviews" data-t="nR">التجارب</a><a href="visit.html" data-t="nM">موعدي</a><a href="#visit" data-t="nV">الموقع والدوام</a></div>
 <button class="lang" id="lang" aria-label="English">EN</button>
 <button class="btn b1 open" data-t="book">احجز موعد</button>
 </div></nav>
@@ -298,7 +298,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <p style="margin:6px 0"><span data-t="noL">رقم الحجز</span> <span class="no" id="bNo"></span></p>
 <div class="sum" id="sum2"></div>
 <div class="acts">
-<a class="btn b1" id="ics" download="rawnaq-appointment.ics" data-t="ics">📅 أضف لتقويم جوالك</a>
+<a class="btn b1" id="trackB" data-t="track">📍 تابع موعدك</a>
+<a class="btn b2" id="ics" download="rawnaq-appointment.ics" data-t="ics">📅 أضف لتقويم جوالك</a>
 <a class="btn b2" id="gcal" target="_blank" rel="noopener" data-t="gcal">أضف لتقويم قوقل</a>
 <a class="btn b2" id="waEdit" target="_blank" rel="noopener" data-t="waEdit">💬 تعديل أو إلغاء الموعد</a>
 </div>
@@ -315,7 +316,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let L=0;try{L=localStorage.getItem('rawnaq-lang')==='en'?1:0}catch(e){}
 const w=(a,e)=>L?e:a;
-const T={nO:['العروض','Offers'],oH:['العروض والباقات','Offers & packages'],oP:['خدمات أكثر بسعر أقل، احجزها مثل أي خدمة.','More care for less, book it like any service.'],nR:['التجارب','Reviews'],rH:['تجارب مرضانا','Patient stories'],rP:['رأيك يهمنا ويساعد غيرك يختار.','Your feedback helps others choose.'],gRev:['⭐ تقييماتنا على قوقل','⭐ Our Google reviews'],addRev:['✍️ شاركنا تجربتك','✍️ Share your experience'],
+const T={nM:['موعدي','My visit'],track:['📍 تابع موعدك','📍 Track my visit'],nO:['العروض','Offers'],oH:['العروض والباقات','Offers & packages'],oP:['خدمات أكثر بسعر أقل، احجزها مثل أي خدمة.','More care for less, book it like any service.'],nR:['التجارب','Reviews'],rH:['تجارب مرضانا','Patient stories'],rP:['رأيك يهمنا ويساعد غيرك يختار.','Your feedback helps others choose.'],gRev:['⭐ تقييماتنا على قوقل','⭐ Our Google reviews'],addRev:['✍️ شاركنا تجربتك','✍️ Share your experience'],
 samp:['نموذج: هنا تظهر تقييمات مرضى العيادة الحقيقية','Demo: real patient reviews appear here'],rRate:['تقييمك','Your rating'],rName:['اسمك (اختياري)','Your name (optional)'],rText:['تجربتك','Your experience'],rTextP:['كيف كانت زيارتك؟','How was your visit?'],rSend:['نشر التقييم','Post review'],
 nS:['الخدمات','Services'],nD:['الأطباء','Doctors'],nV:['الموقع والدوام','Visit us'],book:['احجز موعد','Book'],pill:['🦷 أسنان · ✨ جلدية وتجميل','🦷 Dental · ✨ Dermatology'],
 h1:['احجز موعدك <em>خلال دقيقة</em>، بدون انتظار على الخط','Book your visit <em>in a minute</em>, no waiting on the phone'],
@@ -402,9 +403,9 @@ function upcoming(){const now=new Date(),k=`${ymd(now)} ${pad(now.getHours())}:$
 function nextFree(docId,n){const out=[],d=new Date();for(let i=0;i<14&&out.length<n;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(x.getDay()===5)continue;const ds=ymd(x);for(const t of slotsFor()){if(out.length>=n)break;if(!past(ds,t)&&!isTaken(ds,docId,t))out.push([ds,t])}}return out}
 function drawMock(){const u=upcoming();if(u){const sv=svc(u.svc),dc=doc(u.doc),ms=new Date(u.date+'T'+u.time)-new Date(),hrs=Math.floor(ms/36e5),dd=Math.floor(hrs/24);
 $('mock').innerHTML=`<h4>${w('موعدك القادم','Your next visit')}</h4><div class="mrow"><span class="av" style="background:${dc.color}">${av(dc)}</span><div><b>${esc(nm(dc))}</b><small>${esc(nm(sv))} · ${mins(sv.min)}</small></div></div>
-<div class="cd">${dd>=1?w(`بعد ${dd} يوم`,`In ${dd} day${dd>1?'s':''}`):hrs>=1?w(`بعد ${hrs} ساعة`,`In ${hrs} h`):w('بعد أقل من ساعة','In under an hour')}</div><small style="color:var(--mute)">${dayLabelL(u.date,L)} · ${t12L(u.time,L)} · #${esc(u.no)}</small>
+<div class="cd">${dd>=1?w(`بعد ${arN(dd,'يوم','يومين','أيام')}`,`In ${dd} day${dd>1?'s':''}`):hrs>=1?w(`بعد ${arN(hrs,'ساعة','ساعتين','ساعات')}`,`In ${hrs} h`):w('بعد أقل من ساعة','In under an hour')}</div><small style="color:var(--mute)">${dayLabelL(u.date,L)} · ${t12L(u.time,L)} · #${esc(u.no)}</small>
 <div class="macts"><button class="btn b1" id="mShow">${w('تفاصيل الموعد','Appointment details')}</button></div>`;
-$('mShow').onclick=()=>{last=u;$('sheet').hidden=false;document.body.style.overflow='hidden';showDone(u);step(4)};return}
+$('mShow').onclick=()=>{location.href=`visit.html?no=${u.no}&ph=${u.phone.slice(-4)}`};return}
 const dc=doc(mDoc),fr=nextFree(mDoc,8);
 $('mock').innerHTML=`<h4>${w('أقرب المواعيد المتاحة','Next available slots')}</h4><div class="mtabs">${DOCS.map(d=>`<button data-md="${d.id}" aria-pressed="${d.id===mDoc}">${esc(nm(d).replace(/^(د\. |Dr\. )/,''))}</button>`).join('')}</div>
 <div class="mrow"><span class="av" style="background:${dc.color}">${av(dc)}</span><div><b>${esc(nm(dc))}</b><small>${esc(ttl(dc))}</small></div></div>
@@ -416,7 +417,7 @@ setInterval(()=>{if(document.visibilityState==='visible')drawMock()},60000);
 
 const av=d=>L?d.en.split(' ')[1][0]:d.ini;
 function step(n){for(let i=1;i<=4;i++)$('s'+i).hidden=i!==n;document.querySelectorAll('.prog span').forEach((s,i)=>s.classList.toggle('on',i<n));$('sheet').querySelector('.panel').scrollTop=0}
-function open(pre={}){Object.assign(b,{dept:'dent',svc:null,doc:'any',date:null,time:null},pre);if(b.doc!=='any')b.dept=doc(b.doc).dept;$('sheet').hidden=false;document.body.style.overflow='hidden';draw1();step(1);if(b.svc){draw2();step(2)}}
+function open(pre={}){Object.assign(b,{dept:'dent',svc:null,doc:'any',date:null,time:null,resched:null},pre);if(b.doc!=='any')b.dept=doc(b.doc).dept;$('sheet').hidden=false;document.body.style.overflow='hidden';draw1();step(1);if(b.svc){draw2();step(2)}}
 function close(){$('sheet').hidden=true;document.body.style.overflow=''}
 document.querySelectorAll('.open').forEach(x=>x.onclick=()=>open());
 $('close').onclick=close;$('sheet').onclick=e=>{if(e.target===$('sheet'))close()};
@@ -451,7 +452,7 @@ function sumHtml(x){const s=svc(x.svc);return `<div><span>${w('الخدمة','Se
 function draw3(){chip('bNew',[[true,w('أول زيارة','First visit')],[false,w('مراجع','Returning')]],'isNew');chip('bIns',[[false,w('لا، دفع مباشر','No, self-pay')],[true,w('إيه، عندي تأمين','Yes, insured')]],'ins');b._doc=b.doc==='any'?freeDoc(b.date,b.time).id:b.doc;$('sum').innerHTML=sumHtml({svc:b.svc,doc:b._doc,date:b.date,time:b.time})}
 const bad=(id,m)=>{$('e3').textContent=m;$(id).focus();return false};
 function showDone(bk){const s=svc(bk.svc),d=doc(bk.doc),[y,mo,da]=bk.date.split('-').map(Number),[hh,mm]=bk.time.split(':').map(Number);
-$('bNo').textContent=bk.no;$('sum2').innerHTML=sumHtml(bk);
+$('bNo').textContent=bk.no;$('sum2').innerHTML=sumHtml(bk);$('trackB').href=`visit.html?no=${bk.no}&ph=${bk.phone.slice(-4)}`;$('doneH0')&&0;
 const st=new Date(Date.UTC(y,mo-1,da,hh-3,mm)),en=new Date(st.getTime()+s.min*60000),f=x=>x.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
 const title=`${w('موعد','Appointment:')} ${nm(s)} · ${cname()}`,det=`${w('مع','With')} ${nm(d)}\n${w('رقم الحجز','Booking no.')} ${bk.no}\n${w('موقع العيادة','Clinic location')}: ${CLINIC.map}\n${w('للتعديل أو الإلغاء','To change or cancel')}: wa.me/${CLINIC.wa}`;
 const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rukn//Rawnaq//AR','BEGIN:VEVENT',`UID:${bk.no}@rawnaq`,`DTSTAMP:${f(new Date())}`,`DTSTART:${f(st)}`,`DTEND:${f(en)}`,`SUMMARY:${title}`,`DESCRIPTION:${det.replace(/\n/g,'\\n')}`,`LOCATION:${w(CLINIC.addr,CLINIC.addr_en)}`,'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY',`DESCRIPTION:${title}`,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
@@ -462,10 +463,13 @@ $('s3').onsubmit=e=>{e.preventDefault();$('e3').textContent='';
 const name=$('fName').value.trim(),ph=$('fPhone').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
 if(name.length<3)return bad('fName',w('اكتب اسمك الكامل','Enter your full name'));if(!/^05\d{8}$/.test(ph))return bad('fPhone',w('رقم الجوال لازم يبدأ بـ 05 ويكون 10 أرقام','Mobile must start with 05 and be 10 digits'));
 if(isTaken(b.date,b._doc,b.time)){$('e2').textContent=w('انحجز هالوقت قبل شوي، اختر وقت ثاني','That slot was just taken, pick another');b.time=null;step(2);draw2();return}
+if(b.resched){const r=updBooking(b.resched,x=>{x.date=b.date;x.time=b.time;x.doc=b._doc;x.svc=b.svc;x.name=name;x.phone=ph;x.st='مؤكد'});if(r){b.resched=null;last=r;showDone(r);$('s4').querySelector('h3').textContent=w('تم تغيير موعدك','Your visit was rescheduled');step(4);drawMock();return}}
 const bk={no:'R-'+(10000+Math.floor(Date.now()/1000)%90000),date:b.date,time:b.time,doc:b._doc,svc:b.svc,name,phone:ph,isNew:b.isNew,ins:b.ins,note:$('fNote').value.trim().slice(0,300),st:'مؤكد',t:Date.now()};
 const D=loadDemo();D.bookings.push(bk);saveDemo(D);last=bk;showDone(bk);step(4);drawMock()};
 $('again').onclick=()=>{$('s3').reset();b._doc=null;last=null;open()};
 applyLang();
+{const q=new URLSearchParams(location.search),rn=q.get('resched'),rp=(q.get('ph')||'');const r=rn&&findBooking(rn);
+if(r&&r.phone.slice(-4)===rp&&r.st!=='ملغي'){open({dept:svc(r.svc).dept,svc:r.svc,doc:r.doc});b.resched=r.no;$('fName').value=r.name;$('fPhone').value=r.phone;$('bkT').textContent=w('غيّر موعدك','Reschedule your visit');history.replaceState(null,'',location.pathname)}}
 }
 </script>
 </body>
