@@ -62,6 +62,15 @@ header h1{font-size:19px;margin:0;color:var(--deep);display:flex;gap:8px;align-i
 .acts .wa{background:#25d366}.acts .wa.sent{background:none;color:var(--ok);border:1.5px solid var(--ok)}
 .free{border:1.5px dashed var(--line);border-radius:14px;color:var(--mute);font-size:13.5px;padding:10px 14px}
 .empty{color:var(--mute);text-align:center;padding:40px}
+.search{display:flex;gap:8px;padding:12px 16px 0;max-width:640px}
+.search input{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;min-height:46px;background:#fff;font-size:16px}
+.search input:focus{border-color:var(--teal);outline:none}
+.results{margin:10px 16px 0;max-width:640px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px #0b3b4a14}
+.results button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 14px;min-height:52px;color:var(--ink)}
+.results button:hover,.results button:focus-visible{background:var(--mint)}
+.results small{color:var(--mute)}.results .rd{text-align:end;white-space:nowrap}
+.results .empty{padding:14px;text-align:center;color:var(--mute)}
+.card.hit{box-shadow:0 0 0 3px var(--teal)}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .3s;z-index:9;pointer-events:none}
 .toast.on{opacity:1}
 @media(max-width:600px){.slot{grid-template-columns:62px 1fr}}
@@ -84,6 +93,8 @@ header h1{font-size:19px;margin:0;color:var(--deep);display:flex;gap:8px;align-i
 <button class="hb" id="out">خروج</button></header>
 <div class="demo">وضع تجريبي: المواعيد هنا وهمية، ومعها أي حجز تسويه من صفحة الحجز على نفس الجهاز. جرّب: افتح "موعدي" في صفحة الحجز بتبويب ثاني، واضغط هنا "وصل" ثم "نادِه"، وبيرن.</div>
 <div class="daybar"><button class="hb" id="prev" aria-label="اليوم السابق">→</button><h2 id="dayT"></h2><button class="hb" id="next" aria-label="اليوم التالي">←</button><button class="hb" id="today">اليوم</button></div>
+<div class="search"><input id="q" type="search" placeholder="🔎 ابحث باسم المريض أو جواله أو رقم الحجز" aria-label="بحث" autocomplete="off"><button class="hb" id="qx" hidden>✕</button></div>
+<div class="results" id="res" hidden></div>
 <div class="chips" id="docF"></div>
 <div class="stats" id="stats"></div>
 <div class="list" id="list"></div>
@@ -113,7 +124,7 @@ const rmsg=`شكرًا لزيارتك ${CLINIC.name} يا ${a.name} 🌿\nيهم
 const rev=s===3?`<a class="wa${a._rv?' sent':''}" data-rv="${esc(a.no)}" href="https://wa.me/${wa(a.phone)}?text=${encodeURIComponent(rmsg)}" target="_blank" rel="noopener">${a._rv?'✓ انطلب التقييم':'⭐ اطلب تقييم قوقل'}</a>`:'';
 const recall=s===2?`<a class="wa${sentCall.has(a.no)?' sent':''}" href="${callLink(a)}" target="_blank" rel="noopener">${sentCall.has(a.no)?'✓ انرسل النداء واتساب · أعده':'📲 أرسل النداء واتساب'}</a>`:'';
 const remind=s===0?`<a class="wa${a._wa?' sent':''}" data-wa="${esc(a.no)}" href="https://wa.me/${wa(a.phone)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${a._wa?'✓ تم التذكير':'💬 ذكّره واتساب'}</a>`:'';
-return `<article class="card s${s}${a._fresh?' fresh':''}"><div class="top"><b>${esc(a.name)}</b>${a.isNew?'<span class="tag new">أول زيارة</span>':''}${a.ins?'<span class="tag ins">تأمين</span>':''}<span class="tag st">${esc(a.st)}</span></div>
+return `<article class="card s${s}${a._fresh?' fresh':''}${typeof hit!=='undefined'&&hit===a.no?' hit':''}"><div class="top"><b>${esc(a.name)}</b>${a.isNew?'<span class="tag new">أول زيارة</span>':''}${a.ins?'<span class="tag ins">تأمين</span>':''}<span class="tag st">${esc(a.st)}</span></div>
 <div class="who">🩺 ${esc(sv.name)} · <span style="color:${d.color};font-weight:600">${esc(d.name)}</span> · ${sv.min} د<br>📞 <a href="tel:${esc(a.phone)}">${esc(a.phone)}</a> · #${esc(a.no)}${a.fake?'':' · <b style="color:var(--teal)">حجز من الموقع</b>'}</div>
 ${a.note?`<div class="note">📝 ${esc(a.note)}</div>`:''}${acts||remind||rev||recall?`<div class="acts">${remind}${rev}${recall}${acts}</div>`:''}</article>`}
 
@@ -135,6 +146,22 @@ window.addEventListener('storage',e=>{if(e.key===LS)check()});setInterval(check,
 
 $('list').onclick=e=>{const w=e.target.closest('a[data-wa]');if(w){sentWa.add(w.dataset.wa);setTimeout(draw,300);return}const rv=e.target.closest('a[data-rv]');if(rv){sentRv.add(rv.dataset.rv);setTimeout(draw,300);return}const b=e.target.closest('button[data-st]');if(!b)return;
 if(b.dataset.st==='لم يحضر'&&!confirm('تسجّله لم يحضر؟'))return;fresh.delete(b.dataset.no);if(b.dataset.st==='عند الطبيب'){const a=appts(day).find(x=>x.no===b.dataset.no);if(a){window.open(callLink(a),'_blank');sentCall.add(a.no)}}setSt(b.dataset.no,b.dataset.st)};
+
+/* البحث: باسم المريض أو جواله أو رقم الحجز، في الأسبوعين القادمين وأسبوع فات */
+const norm=s=>String(s||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْ]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
+let hit=null;
+function search(q){const n=norm(q),digits=n.replace(/\D/g,'');if(n.length<2){$('res').hidden=true;$('qx').hidden=!q;return}
+const seen=new Set(),out=[],base=new Date();
+for(let i=-7;i<=14;i++){const d=new Date(base);d.setDate(base.getDate()+i);for(const a of dayAppts(ymd(d))){if(seen.has(a.no))continue;seen.add(a.no);
+if(norm(a.name).includes(n)||(digits.length>=3&&a.phone.includes(digits))||norm(a.no).includes(n))out.push(a)}}
+out.sort((a,b)=>Math.abs(new Date(a.date)-base)-Math.abs(new Date(b.date)-base)||a.time.localeCompare(b.time));
+$('res').hidden=false;$('qx').hidden=false;
+$('res').innerHTML=out.length?out.slice(0,12).map(a=>`<button data-go="${esc(a.no)}" data-day="${a.date}"><span><b>${esc(a.name)}</b><br><small>${esc(svc(a.svc).name)} · ${esc(doc(a.doc).name)} · ${esc(a.phone)}</small></span><span class="rd"><b>${a.date===ymd(new Date())?'اليوم':dayLabel(a.date)}</b><br><small>${t12(a.time)} · ${esc(a.st)}</small></span></button>`).join('')+(out.length>12?`<p class="empty">و${out.length-12} نتائج ثانية، اكتب أكثر عشان تضيّق البحث</p>`:''):'<p class="empty">ما فيه نتائج</p>'}
+$('q').oninput=e=>search(e.target.value);
+$('qx').onclick=()=>{$('q').value='';search('');hit=null;draw();$('q').focus()};
+$('res').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;day=b.dataset.day;dF='all';hit=b.dataset.go;$('res').hidden=true;draw._scrolled=1;draw();
+const el=[...document.querySelectorAll('.card')].find(c=>c.textContent.includes(hit));if(el){el.classList.add('hit');el.scrollIntoView({block:'center',behavior:'smooth'})}};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('q')&&!$('app').hidden){e.preventDefault();$('q').focus()}if(e.key==='Escape'&&!$('res').hidden)$('res').hidden=true});
 $('docF').onclick=e=>{const b=e.target.closest('[data-f]');if(b){dF=b.dataset.f;draw()}};
 const shift=n=>{const d=new Date(day+'T12:00');d.setDate(d.getDate()+n);day=ymd(d);draw._scrolled=0;draw()};
 $('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);$('today').onclick=()=>{day=ymd(new Date());draw._scrolled=0;draw()};
