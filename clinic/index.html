@@ -42,6 +42,8 @@ nav .wrap{display:flex;align-items:center;gap:14px;min-height:66px}
 .pill{display:inline-flex;gap:8px;align-items:center;background:var(--mint);color:#0b7d70;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
 h1{font-size:clamp(34px,5.4vw,54px);line-height:1.2;margin:16px 0 12px;color:var(--deep)}
 h1 em{font-style:normal;color:var(--teal)}
+.lang{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;color:var(--deep);min-height:42px}
+@media(max-width:760px){.lang{margin-inline-start:auto}nav .btn{margin-inline-start:0}}
 .lead{font-size:18px;color:var(--mute);max-width:560px;margin:0 0 24px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .trust{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:26px;color:var(--mute);font-size:15px}
@@ -74,6 +76,30 @@ h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;color:var(--deep)}
 .dur{font-size:13px;color:var(--mute)}
 .mini{border:0;background:var(--mint);color:#0b7d70;border-radius:12px;padding:8px 14px;font-weight:600;min-height:40px}
 .mini:hover{background:var(--teal);color:#fff}
+.rv{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.stars{color:#f5b301;letter-spacing:2px;font-size:18px}
+.rv p{margin:0;font-size:15.5px}
+.rv small{color:var(--mute)}
+.rvTop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.score{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.score b{font-size:34px;color:var(--deep);line-height:1}
+.samp{font-size:12.5px;background:#fff8e6;border:1px solid #f1dfb0;border-radius:999px;padding:3px 12px;color:#8a6d1f}
+.rform{background:#fff;border:1.5px dashed var(--teal);border-radius:20px;padding:18px;margin-top:16px}
+.rstars{display:flex;gap:4px;direction:ltr;justify-content:flex-end}
+.rstars button{border:0;background:none;font-size:32px;color:#d5dde0;padding:0 2px;min-height:44px}
+.rstars button.on{color:#f5b301}
+.offers{background:linear-gradient(135deg,#0b3b4a,#0e6f68);color:#fff}
+.offers h2{color:#fff}.offers .sub{color:#cfe6e2}
+.pk{background:#fff;color:var(--ink);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px;position:relative}
+.pk .ptag{position:absolute;top:16px;inset-inline-end:16px;background:#fde8c8;color:#8a5a0c;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
+.pk h3{margin:0;font-size:20px;padding-inline-end:90px}
+.pk p{margin:0;color:var(--mute);font-size:15px}
+.pk ul{margin:4px 0;padding:0;list-style:none;display:grid;gap:4px}
+.pk li::before{content:"✓ ";color:var(--teal);font-weight:700}
+.pp{display:flex;align-items:baseline;gap:10px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.pp b{font-size:28px;color:var(--deep)}.pp s{color:var(--mute)}.pp em{font-style:normal;background:#e7f7f4;color:#0b7d70;border-radius:8px;padding:0 8px;font-weight:700;font-size:14px}
+.pk .btn{width:100%}
+.otag{font-size:12px;background:#fde8c8;color:#8a5a0c;border-radius:999px;padding:1px 8px;margin-inline-start:6px;font-weight:700}
 .docs{background:linear-gradient(#fff,#f2faf8)}
 .doc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;text-align:center}
 .doc .av{width:76px;height:76px;font-size:30px;margin:0 auto 10px}
@@ -152,103 +178,122 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <body>
 <nav><div class="wrap">
 <a class="brand" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0b3b4a"/><path d="M20 9c5 6 9 9 9 14a9 9 0 0 1-18 0c0-5 4-8 9-14z" fill="#14b8a6"/><path d="M20 15c2.5 3.5 4.5 5.4 4.5 8.2A4.5 4.5 0 0 1 20 27.7" fill="none" stroke="#e7f7f4" stroke-width="2" stroke-linecap="round"/></svg>رونق</a>
-<div class="links"><a href="#services">الخدمات</a><a href="#doctors">الأطباء</a><a href="#visit">الموقع والدوام</a></div>
-<button class="btn b1 open">احجز موعد</button>
+<div class="links"><a href="#services" data-t="nS">الخدمات</a><a href="#offers" data-t="nO">العروض</a><a href="#doctors" data-t="nD">الأطباء</a><a href="#reviews" data-t="nR">التجارب</a><a href="#visit" data-t="nV">الموقع والدوام</a></div>
+<button class="lang" id="lang" aria-label="English">EN</button>
+<button class="btn b1 open" data-t="book">احجز موعد</button>
 </div></nav>
 
 <header class="hero"><div class="wrap">
 <div>
-<span class="pill">🦷 أسنان · ✨ جلدية وتجميل</span>
-<h1>احجز موعدك <em>خلال دقيقة</em>، بدون انتظار على الخط</h1>
-<p class="lead">اختر الخدمة والطبيب والوقت اللي يناسبك، ويوصلك تأكيد وتذكير بموعدك على جوالك.</p>
-<div class="cta"><button class="btn b1 open">📅 احجز موعدك الحين</button><a class="btn b2" href="#services">شوف الخدمات</a></div>
-<div class="trust"><span><b>✓</b> مواعيد مسائية لين 10 م</span><span><b>✓</b> تذكير على تقويمك</span><span><b>✓</b> نستقبل التأمين</span></div>
+<span class="pill" data-t="pill">🦷 أسنان · ✨ جلدية وتجميل</span>
+<h1 data-h="h1">احجز موعدك <em>خلال دقيقة</em>، بدون انتظار على الخط</h1>
+<p class="lead" data-t="lead">اختر الخدمة والطبيب والوقت اللي يناسبك، ويوصلك تأكيد وتذكير بموعدك على جوالك.</p>
+<div class="cta"><button class="btn b1 open" data-t="bookNow">📅 احجز موعدك الحين</button><a class="btn b2" href="#services" data-t="seeS">شوف الخدمات</a></div>
+<div class="trust"><span><b>✓</b> <i data-t="tr1">مواعيد مسائية لين 10 م</i></span><span><b>✓</b> <i data-t="tr2">تذكير على تقويمك</i></span><span><b>✓</b> <i data-t="tr3">نستقبل التأمين</i></span></div>
 </div>
 <div class="mock" aria-hidden="true">
-<h4>موعدك القادم</h4>
-<div class="mrow"><span class="av" style="background:#0e9f8e">س</span><div><b>د. سارة العتيبي</b><small>تنظيف وتلميع · 30 دقيقة</small></div></div>
+<h4 data-t="mNext">موعدك القادم</h4>
+<div class="mrow"><span class="av" style="background:#0e9f8e">س</span><div><b data-t="mDoc">د. سارة العتيبي</b><small data-t="mSvc">تنظيف وتلميع · 30 دقيقة</small></div></div>
 <div class="mslots"><span class="x">4:00</span><span>4:30</span><span class="on">5:00</span><span class="x">5:30</span><span>6:00</span><span class="x">6:30</span><span>7:00</span><span>7:30</span></div>
-<div class="badge">🔔 تذكير قبل موعدك بساعتين</div>
+<div class="badge" data-t="mBadge">🔔 تذكير قبل موعدك بساعتين</div>
 </div>
 </div></header>
 
 <section id="services"><div class="wrap">
-<h2>خدماتنا</h2><p class="sub">الأسعار تبدأ من، والطبيب يحدد الخطة المناسبة لك في الكشف.</p>
+<h2 data-t="sH">خدماتنا</h2><p class="sub" data-t="sP">الأسعار تبدأ من، والطبيب يحدد الخطة المناسبة لك في الكشف.</p>
 <div class="tabs" id="deptTabs"></div>
 <div class="grid" id="svcGrid"></div>
 </div></section>
 
+<section id="offers" class="offers"><div class="wrap">
+<h2 data-t="oH">العروض والباقات</h2><p class="sub" data-t="oP">خدمات أكثر بسعر أقل، احجزها مثل أي خدمة.</p>
+<div class="grid" id="pkGrid"></div>
+</div></section>
+
 <section id="doctors" class="docs"><div class="wrap">
-<h2>أطباؤنا</h2><p class="sub">اختر طبيبك واحجز معه مباشرة.</p>
+<h2 data-t="dH">أطباؤنا</h2><p class="sub" data-t="dP">اختر طبيبك واحجز معه مباشرة.</p>
 <div class="grid" id="docGrid"></div>
 </div></section>
 
+<section id="reviews"><div class="wrap">
+<h2 data-t="rH">تجارب مرضانا</h2><p class="sub" data-t="rP">رأيك يهمنا ويساعد غيرك يختار.</p>
+<div class="rvTop"><div class="score"><b id="avg">4.9</b><div><div class="stars" aria-hidden="true">★★★★★</div><small id="cnt"></small></div></div>
+<a class="btn b2" id="gRev" target="_blank" rel="noopener" data-t="gRev">⭐ تقييماتنا على قوقل</a><button class="btn b1" id="addRev" data-t="addRev">✍️ شاركنا تجربتك</button>
+<span class="samp" data-t="samp">نموذج: هنا تظهر تقييمات مرضى العيادة الحقيقية</span></div>
+<form class="rform" id="rForm" hidden novalidate>
+<span class="lbl" style="margin-top:0" data-t="rRate">تقييمك</span><div class="rstars" id="rStars" role="radiogroup"></div>
+<label class="fl"><span data-t="rName">اسمك (اختياري)</span><input id="rName" maxlength="40"></label>
+<label class="fl"><span data-t="rText">تجربتك</span><textarea id="rText" rows="3" maxlength="400" data-p="rTextP" placeholder="كيف كانت زيارتك؟"></textarea></label>
+<p class="err" id="rErr" role="alert"></p><button class="btn b1" type="submit" data-t="rSend">نشر التقييم</button></form>
+<div class="grid" id="rvGrid" style="margin-top:16px"></div>
+</div></section>
+
 <section><div class="wrap">
-<h2>كيف تحجز؟</h2><p class="sub">ثلاث خطوات وخلاص.</p>
+<h2 data-t="hH">كيف تحجز؟</h2><p class="sub" data-t="hP">ثلاث خطوات وخلاص.</p>
 <div class="steps">
-<div class="step"><i>🩺</i><h3>اختر الخدمة</h3><p>أسنان أو جلدية، والخدمة اللي تحتاجها.</p></div>
-<div class="step"><i>🗓️</i><h3>اختر الطبيب والوقت</h3><p>تشوف الأوقات المتاحة فعلًا، والمحجوزة ما تطلع لك.</p></div>
-<div class="step"><i>🔔</i><h3>يوصلك التأكيد</h3><p>رقم حجز، وتذكير تضيفه لتقويم جوالك بضغطة.</p></div>
+<div class="step"><i>🩺</i><h3 data-t="h1h">اختر الخدمة</h3><p data-t="h1p">أسنان أو جلدية، والخدمة اللي تحتاجها.</p></div>
+<div class="step"><i>🗓️</i><h3 data-t="h2h">اختر الطبيب والوقت</h3><p data-t="h2p">تشوف الأوقات المتاحة فعلًا، والمحجوزة ما تطلع لك.</p></div>
+<div class="step"><i>🔔</i><h3 data-t="h3h">يوصلك التأكيد</h3><p data-t="h3p">رقم حجز، وتذكير تضيفه لتقويم جوالك بضغطة.</p></div>
 </div>
 </div></section>
 
 <section id="visit"><div class="wrap">
-<h2>الموقع والدوام</h2><p class="sub" id="addr"></p>
+<h2 data-t="vH">الموقع والدوام</h2><p class="sub" id="addr"></p>
 <div class="visit">
-<div class="box"><table class="hours"><tr><td>السبت إلى الخميس</td><td>10 ص إلى 2 م · 4 م إلى 10 م</td></tr><tr><td>الجمعة</td><td>إجازة</td></tr></table>
-<div class="cta" style="margin-top:16px"><a class="btn b2" id="mapBtn" target="_blank" rel="noopener">📍 افتح في الخرائط</a></div></div>
-<div class="box"><h3 style="margin:0 0 6px">عندك سؤال؟</h3><p style="margin:0 0 14px;color:var(--mute)">عن التأمين أو الأسعار أو أي خدمة، كلّمنا واتساب ونرد عليك.</p>
-<div class="cta"><a class="btn b1" id="waAsk" target="_blank" rel="noopener">💬 واتساب</a><a class="btn b2" id="callBtn">📞 اتصال</a></div></div>
+<div class="box"><table class="hours"><tr><td data-t="hr1">السبت إلى الخميس</td><td data-t="hr2">10 ص إلى 2 م · 4 م إلى 10 م</td></tr><tr><td data-t="hr3">الجمعة</td><td data-t="hr4">إجازة</td></tr></table>
+<div class="cta" style="margin-top:16px"><a class="btn b2" id="mapBtn" target="_blank" rel="noopener" data-t="mapB">📍 افتح في الخرائط</a></div></div>
+<div class="box"><h3 style="margin:0 0 6px" data-t="qH">عندك سؤال؟</h3><p style="margin:0 0 14px;color:var(--mute)" data-t="qP">عن التأمين أو الأسعار أو أي خدمة، كلّمنا واتساب ونرد عليك.</p>
+<div class="cta"><a class="btn b1" id="waAsk" target="_blank" rel="noopener" data-t="waB">💬 واتساب</a><a class="btn b2" id="callBtn" data-t="callB">📞 اتصال</a></div></div>
 </div>
 </div></section>
 
-<footer><div class="wrap"><span>© عيادات رونق</span><span>نموذج تجريبي من <b>ركن</b>: الأسماء والأسعار والمواعيد تجريبية.</span></div></footer>
-<div class="fab"><button class="btn b1 open">📅 احجز موعدك</button></div>
+<footer><div class="wrap"><span data-t="fC">© عيادات رونق</span><span data-h="fD">نموذج تجريبي من <b>ركن</b>: الأسماء والأسعار والمواعيد تجريبية.</span></div></footer>
+<div class="fab"><button class="btn b1 open" data-t="fab">📅 احجز موعدك</button></div>
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="bkT">
 <div class="panel">
-<div class="ph"><h3 id="bkT">احجز موعدك</h3><button class="x" id="close" aria-label="إغلاق">✕</button></div>
+<div class="ph"><h3 id="bkT" data-t="bkT">احجز موعدك</h3><button class="x" id="close" aria-label="إغلاق">✕</button></div>
 <div class="prog" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
 <div id="s1">
-<span class="lbl">القسم</span><div class="chips" id="bDept"></div>
-<span class="lbl">الخدمة</span><div class="opts" id="bSvc"></div>
+<span class="lbl" data-t="lDept">القسم</span><div class="chips" id="bDept"></div>
+<span class="lbl" data-t="lSvc">الخدمة</span><div class="opts" id="bSvc"></div>
 <p class="err" id="e1" role="alert"></p>
-<div class="nav2"><button class="btn b1" id="n1">التالي: الطبيب والموعد</button></div>
+<div class="nav2"><button class="btn b1" id="n1" data-t="n1">التالي: الطبيب والموعد</button></div>
 </div>
 
 <div id="s2" hidden>
-<span class="lbl">الطبيب</span><div class="docpick" id="bDoc"></div>
-<span class="lbl">اليوم</span><div class="days" id="bDays"></div>
+<span class="lbl" data-t="lDoc">الطبيب</span><div class="docpick" id="bDoc"></div>
+<span class="lbl" data-t="lDay">اليوم</span><div class="days" id="bDays"></div>
 <div class="times" id="bTimes"></div>
 <p class="err" id="e2" role="alert"></p>
-<div class="nav2"><button class="btn b2" data-back="1">رجوع</button><button class="btn b1" id="n2">التالي: بياناتك</button></div>
+<div class="nav2"><button class="btn b2" data-back="1" data-t="back">رجوع</button><button class="btn b1" id="n2" data-t="n2">التالي: بياناتك</button></div>
 </div>
 
 <form id="s3" hidden novalidate>
-<label class="fl"><span>الاسم الكامل</span><input id="fName" autocomplete="name"></label>
-<label class="fl"><span>رقم الجوال</span><input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right"></label>
-<span class="lbl">نوع الزيارة</span><div class="chips" id="bNew"></div>
-<span class="lbl">عندك تأمين؟</span><div class="chips" id="bIns"></div>
-<label class="fl"><span>ملاحظات (اختياري)</span><textarea id="fNote" rows="2" placeholder="مثلًا: عندي حساسية من البنج"></textarea></label>
+<label class="fl"><span data-t="fName">الاسم الكامل</span><input id="fName" autocomplete="name"></label>
+<label class="fl"><span data-t="fPhone">رقم الجوال</span><input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:start"></label>
+<span class="lbl" data-t="lNew">نوع الزيارة</span><div class="chips" id="bNew"></div>
+<span class="lbl" data-t="lIns">عندك تأمين؟</span><div class="chips" id="bIns"></div>
+<label class="fl"><span data-t="fNote">ملاحظات (اختياري)</span><textarea id="fNote" rows="2" data-p="fNoteP" placeholder="مثلًا: عندي حساسية من البنج"></textarea></label>
 <div class="sum" id="sum"></div>
 <p class="err" id="e3" role="alert"></p>
-<div class="nav2"><button type="button" class="btn b2" data-back="2">رجوع</button><button class="btn b1" id="confirm" type="submit">✓ أكّد الحجز</button></div>
+<div class="nav2"><button type="button" class="btn b2" data-back="2" data-t="back">رجوع</button><button class="btn b1" id="confirm" type="submit" data-t="confirm">✓ أكّد الحجز</button></div>
 </form>
 
 <div id="s4" class="done" hidden>
 <div class="ok">✓</div>
-<h3 style="margin:0">تم حجز موعدك</h3>
-<p style="margin:6px 0">رقم الحجز <span class="no" id="bNo"></span></p>
+<h3 style="margin:0" data-t="doneH">تم حجز موعدك</h3>
+<p style="margin:6px 0"><span data-t="noL">رقم الحجز</span> <span class="no" id="bNo"></span></p>
 <div class="sum" id="sum2"></div>
 <div class="acts">
-<a class="btn b1" id="ics" download="موعد-رونق.ics">📅 أضف لتقويم جوالك</a>
-<a class="btn b2" id="gcal" target="_blank" rel="noopener">أضف لتقويم قوقل</a>
-<a class="btn b2" id="waEdit" target="_blank" rel="noopener">💬 تعديل أو إلغاء الموعد</a>
+<a class="btn b1" id="ics" download="rawnaq-appointment.ics" data-t="ics">📅 أضف لتقويم جوالك</a>
+<a class="btn b2" id="gcal" target="_blank" rel="noopener" data-t="gcal">أضف لتقويم قوقل</a>
+<a class="btn b2" id="waEdit" target="_blank" rel="noopener" data-t="waEdit">💬 تعديل أو إلغاء الموعد</a>
 </div>
-<p class="hint">التقويم ينبهك قبل موعدك بساعتين، حتى لو جوالك مقفل.</p>
-<p class="demo" id="demoN">نموذج تجريبي: الحجز محفوظ في جهازك. افتح <a href="reception.html" target="_blank">شاشة الاستقبال</a> (الرمز 1234) وبتلقى موعدك فيها.</p>
-<div class="nav2"><button class="btn b2" id="again">احجز موعد ثاني</button></div>
+<p class="hint" data-t="calHint">التقويم ينبهك قبل موعدك بساعتين، حتى لو جوالك مقفل.</p>
+<p class="demo" id="demoN" data-h="demoN">نموذج تجريبي: الحجز محفوظ في جهازك. افتح <a href="reception.html" target="_blank">شاشة الاستقبال</a> (الرمز 1234) وبتلقى موعدك فيها.</p>
+<div class="nav2"><button class="btn b2" id="again" data-t="again">احجز موعد ثاني</button></div>
 </div>
 </div></div>
 
@@ -257,74 +302,128 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L=0;try{L=localStorage.getItem('rawnaq-lang')==='en'?1:0}catch(e){}
+const w=(a,e)=>L?e:a;
+const T={nO:['العروض','Offers'],oH:['العروض والباقات','Offers & packages'],oP:['خدمات أكثر بسعر أقل، احجزها مثل أي خدمة.','More care for less, book it like any service.'],nR:['التجارب','Reviews'],rH:['تجارب مرضانا','Patient stories'],rP:['رأيك يهمنا ويساعد غيرك يختار.','Your feedback helps others choose.'],gRev:['⭐ تقييماتنا على قوقل','⭐ Our Google reviews'],addRev:['✍️ شاركنا تجربتك','✍️ Share your experience'],
+samp:['نموذج: هنا تظهر تقييمات مرضى العيادة الحقيقية','Demo: real patient reviews appear here'],rRate:['تقييمك','Your rating'],rName:['اسمك (اختياري)','Your name (optional)'],rText:['تجربتك','Your experience'],rTextP:['كيف كانت زيارتك؟','How was your visit?'],rSend:['نشر التقييم','Post review'],
+nS:['الخدمات','Services'],nD:['الأطباء','Doctors'],nV:['الموقع والدوام','Visit us'],book:['احجز موعد','Book'],pill:['🦷 أسنان · ✨ جلدية وتجميل','🦷 Dental · ✨ Dermatology'],
+h1:['احجز موعدك <em>خلال دقيقة</em>، بدون انتظار على الخط','Book your visit <em>in a minute</em>, no waiting on the phone'],
+lead:['اختر الخدمة والطبيب والوقت اللي يناسبك، ويوصلك تأكيد وتذكير بموعدك على جوالك.','Pick the service, doctor and time that suits you, and get a confirmation and reminder on your phone.'],
+bookNow:['📅 احجز موعدك الحين','📅 Book now'],seeS:['شوف الخدمات','See services'],tr1:['مواعيد مسائية لين 10 م','Evening slots until 10 PM'],tr2:['تذكير على تقويمك','Calendar reminder'],tr3:['نستقبل التأمين','Insurance accepted'],
+mNext:['موعدك القادم','Your next visit'],mDoc:['د. سارة العتيبي','Dr. Sarah Alotaibi'],mSvc:['تنظيف وتلميع · 30 دقيقة','Cleaning & Polishing · 30 min'],mBadge:['🔔 تذكير قبل موعدك بساعتين','🔔 Reminder 2 hours before'],
+sH:['خدماتنا','Our services'],sP:['الأسعار تبدأ من، والطبيب يحدد الخطة المناسبة لك في الكشف.','Prices are starting rates; your doctor sets the right plan at your visit.'],
+dH:['أطباؤنا','Our doctors'],dP:['اختر طبيبك واحجز معه مباشرة.','Choose your doctor and book directly.'],hH:['كيف تحجز؟','How to book'],hP:['ثلاث خطوات وخلاص.','Three quick steps.'],
+h1h:['اختر الخدمة','Pick a service'],h1p:['أسنان أو جلدية، والخدمة اللي تحتاجها.','Dental or skin care, whatever you need.'],h2h:['اختر الطبيب والوقت','Pick a doctor and time'],h2p:['تشوف الأوقات المتاحة فعلًا، والمحجوزة ما تطلع لك.','You only see slots that are really free.'],
+h3h:['يوصلك التأكيد','Get your confirmation'],h3p:['رقم حجز، وتذكير تضيفه لتقويم جوالك بضغطة.','A booking number and a one-tap calendar reminder.'],
+vH:['الموقع والدوام','Location & hours'],hr1:['السبت إلى الخميس','Saturday to Thursday'],hr2:['10 ص إلى 2 م · 4 م إلى 10 م','10 AM–2 PM · 4 PM–10 PM'],hr3:['الجمعة','Friday'],hr4:['إجازة','Closed'],
+mapB:['📍 افتح في الخرائط','📍 Open in Maps'],qH:['عندك سؤال؟','Have a question?'],qP:['عن التأمين أو الأسعار أو أي خدمة، كلّمنا واتساب ونرد عليك.','About insurance, prices or any service, message us on WhatsApp.'],waB:['💬 واتساب','💬 WhatsApp'],callB:['📞 اتصال','📞 Call'],
+fC:['© عيادات رونق','© Rawnaq Clinics'],fD:['نموذج تجريبي من <b>ركن</b>: الأسماء والأسعار والمواعيد تجريبية.','A <b>Rukn</b> demo: names, prices and slots are samples.'],fab:['📅 احجز موعدك','📅 Book a visit'],
+bkT:['احجز موعدك','Book your visit'],lDept:['القسم','Department'],lSvc:['الخدمة','Service'],n1:['التالي: الطبيب والموعد','Next: doctor & time'],lDoc:['الطبيب','Doctor'],lDay:['اليوم','Day'],back:['رجوع','Back'],n2:['التالي: بياناتك','Next: your details'],
+fName:['الاسم الكامل','Full name'],fPhone:['رقم الجوال','Mobile number'],lNew:['نوع الزيارة','Visit type'],lIns:['عندك تأمين؟','Do you have insurance?'],fNote:['ملاحظات (اختياري)','Notes (optional)'],fNoteP:['مثلًا: عندي حساسية من البنج','e.g. allergic to anaesthetic'],
+confirm:['✓ أكّد الحجز','✓ Confirm booking'],doneH:['تم حجز موعدك','Your visit is booked'],noL:['رقم الحجز','Booking no.'],ics:['📅 أضف لتقويم جوالك','📅 Add to my calendar'],gcal:['أضف لتقويم قوقل','Add to Google Calendar'],waEdit:['💬 تعديل أو إلغاء الموعد','💬 Change or cancel'],
+calHint:['التقويم ينبهك قبل موعدك بساعتين، حتى لو جوالك مقفل.','Your calendar alerts you 2 hours before, even if your phone is locked.'],
+demoN:['نموذج تجريبي: الحجز محفوظ في جهازك. افتح <a href="reception.html" target="_blank">شاشة الاستقبال</a> (الرمز 1234) وبتلقى موعدك فيها.','Demo: the booking is saved on this device. Open the <a href="reception.html" target="_blank">reception screen</a> (code 1234) to see it there.'],
+again:['احجز موعد ثاني','Book another visit']};
 const svc=id=>SVCS.find(s=>s.id===id),doc=id=>DOCS.find(d=>d.id===id);
-const priceTxt=s=>s.price?`${s.price} <small>ر.س</small>`:'<small>مجانًا</small>';
+const nm=o=>L&&o.en?o.en:o.name,ttl=d=>L?d.title_en:d.title,dsc=s=>L?s.desc_en:s.desc,cname=()=>w(CLINIC.name,CLINIC.en);
+const cur=()=>w('ر.س','SAR'),mins=n=>w(`${n} دقيقة`,`${n} min`);
+const priceTxt=s=>s.price?`${s.price} <small>${cur()}</small>`:`<small>${w('مجانًا','Free')}</small>`;
 let tab='dent';
 const b={dept:'dent',svc:null,doc:'any',date:null,time:null,isNew:true,ins:false};
 
+function applyLang(){document.documentElement.lang=L?'en':'ar';document.documentElement.dir=L?'ltr':'rtl';
+document.title=w('عيادات رونق · احجز موعدك','Rawnaq Clinics · Book your visit');
+document.querySelectorAll('[data-t]').forEach(e=>{const k=T[e.dataset.t];if(k)e.textContent=k[L]});
+document.querySelectorAll('[data-h]').forEach(e=>{const k=T[e.dataset.h];if(k)e.innerHTML=k[L]});
+document.querySelectorAll('[data-p]').forEach(e=>{const k=T[e.dataset.p];if(k)e.placeholder=k[L]});
+$('lang').textContent=L?'عربي':'EN';$('lang').setAttribute('aria-label',L?'العربية':'English');
+$('addr').textContent=w(CLINIC.addr,CLINIC.addr_en);drawSvcs();drawPk();drawDocs();if(typeof drawRv==='function')drawRv();
+if(!$('sheet').hidden){if(!$('s1').hidden)draw1();if(!$('s2').hidden)draw2();if(!$('s3').hidden)draw3();if(!$('s4').hidden&&last)showDone(last)}}
+$('lang').onclick=()=>{L=1-L;try{localStorage.setItem('rawnaq-lang',L?'en':'ar')}catch(e){}applyLang()};
+
 /* صفحة العرض */
-$('addr').textContent=CLINIC.addr;$('mapBtn').href=CLINIC.map;$('callBtn').href='tel:'+CLINIC.phone;
-$('waAsk').href=`https://wa.me/${CLINIC.wa}?text=${encodeURIComponent('السلام عليكم، عندي استفسار عن عيادات رونق')}`;
-function drawSvcs(){$('deptTabs').innerHTML=DEPTS.map(d=>`<button class="tab" data-d="${d.id}" aria-pressed="${tab===d.id}">${d.icon} ${d.name}</button>`).join('');
-$('svcGrid').innerHTML=SVCS.filter(s=>s.dept===tab).map(s=>`<article class="svc"><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><div class="meta"><div><div class="price">${s.price?'<small>يبدأ من</small> ':''}${priceTxt(s)}</div><div class="dur">⏱ ${s.min} دقيقة</div></div><button class="mini" data-svc="${s.id}">احجز</button></div></article>`).join('')}
+$('mapBtn').href=CLINIC.map;$('callBtn').href='tel:'+CLINIC.phone;
+$('waAsk').onclick=()=>{$('waAsk').href=`https://wa.me/${CLINIC.wa}?text=${encodeURIComponent(w('السلام عليكم، عندي استفسار عن عيادات رونق','Hello, I have a question about Rawnaq Clinics'))}`};$('waAsk').onclick();
+function drawSvcs(){$('deptTabs').innerHTML=DEPTS.map(d=>`<button class="tab" data-d="${d.id}" aria-pressed="${tab===d.id}">${d.icon} ${nm(d)}</button>`).join('');
+$('svcGrid').innerHTML=SVCS.filter(s=>s.dept===tab&&!s.pkg).map(s=>`<article class="svc"><h3>${esc(nm(s))}</h3><p>${esc(dsc(s))}</p><div class="meta"><div><div class="price">${s.price?`<small>${w('يبدأ من','From')}</small> `:''}${priceTxt(s)}</div><div class="dur">⏱ ${mins(s.min)}</div></div><button class="mini" data-svc="${s.id}">${w('احجز','Book')}</button></div></article>`).join('')}
+function drawPk(){$('pkGrid').innerHTML=SVCS.filter(s=>s.pkg).map(s=>`<article class="pk"><span class="ptag">${esc(L?s.tag_en:s.tag)}</span><h3>${esc(nm(s))}</h3><p>${esc(dsc(s))}</p><ul>${s.inc.map(i=>`<li>${esc(i[L])}</li>`).join('')}</ul><div class="pp"><b>${s.price} <small style="font-size:14px">${cur()}</small></b><s>${s.was}</s><em>${w('وفّر','Save')} ${s.was-s.price} ${cur()}</em></div><button class="btn b1" data-svc="${s.id}">${w('احجز الباقة','Book package')}</button></article>`).join('')}
+$('pkGrid').onclick=e=>{const t=e.target.closest('[data-svc]');if(t){const s=svc(t.dataset.svc);open({dept:s.dept,svc:s.id})}};
+function drawDocs(){$('docGrid').innerHTML=DOCS.map(d=>`<article class="doc"><div class="av" style="background:${d.color}">${L?d.en.split(' ')[1][0]:d.ini}</div><h3>${esc(nm(d))}</h3><p>${esc(ttl(d))} · ${w(`خبرة ${d.exp} سنوات`,`${d.exp} years`)}</p><button class="mini" data-doc="${d.id}">${w('احجز مع ','Book with ')}${esc(nm(d))}</button></article>`).join('')}
 $('deptTabs').onclick=e=>{const t=e.target.closest('[data-d]');if(t){tab=t.dataset.d;drawSvcs()}};
 $('svcGrid').onclick=e=>{const t=e.target.closest('[data-svc]');if(t){const s=svc(t.dataset.svc);open({dept:s.dept,svc:s.id})}};
-$('docGrid').innerHTML=DOCS.map(d=>`<article class="doc"><div class="av" style="background:${d.color}">${d.ini}</div><h3>${esc(d.name)}</h3><p>${esc(d.title)} · خبرة ${d.exp} سنوات</p><button class="mini" data-doc="${d.id}">احجز مع ${esc(d.name.replace('د. ','د. '))}</button></article>`).join('');
 $('docGrid').onclick=e=>{const t=e.target.closest('[data-doc]');if(t){const d=doc(t.dataset.doc);open({dept:d.dept,doc:d.id})}};
-drawSvcs();
+
+
+/* التجارب: أمثلة توضيحية للنموذج، وفي العيادة الحقيقية تنعرض تقييمات المرضى الفعلية */
+const RV=[{s:5,n:['مثال تقييم','Sample review'],svc:'s2',t:['حجزت من الجوال في دقيقة، ووصلني تذكير قبل الموعد. التعامل راقي والمكان نظيف.','Booked from my phone in a minute and got a reminder before the visit. Friendly staff and a spotless clinic.']},
+{s:5,n:['مثال تقييم','Sample review'],svc:'s7',t:['المواعيد المسائية ريحتني، وما انتظرت أبد. الدكتور شرح لي كل شي بوضوح.','Evening slots made it easy and there was no wait. The doctor explained everything clearly.']},
+{s:4,n:['مثال تقييم','Sample review'],svc:'s6',t:['تجربة ممتازة، والاستقبال أرسل لي تذكير على الواتساب مع موقع العيادة.','Great experience, and reception sent me a WhatsApp reminder with the clinic location.']}];
+let rate=5;const RK='rawnaq-reviews';
+const myRv=()=>{try{return JSON.parse(localStorage.getItem(RK))||[]}catch(e){return []}};
+function drawRv(){const all=[...myRv().map(r=>({...r,mine:1})),...RV];const avg=(all.reduce((a,r)=>a+r.s,0)/all.length).toFixed(1);$('avg').textContent=avg;$('cnt').textContent=w(`من ${all.length} تقييمات`,`from ${all.length} reviews`);
+$('rvGrid').innerHTML=all.map(r=>`<article class="rv"><div class="stars" aria-label="${r.s}/5">${'★'.repeat(r.s)}${'☆'.repeat(5-r.s)}</div><p>${esc(r.mine?r.t:r.t[L])}</p><small>${esc(r.mine?(r.n||w('مراجع','Patient')):r.n[L])}${r.mine?w(' · الحين',' · just now'):' · '+esc(nm(svc(r.svc)))}</small></article>`).join('');
+$('rStars').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" class="${i<=rate?'on':''}" data-r="${i}" role="radio" aria-checked="${i===rate}" aria-label="${i}">★</button>`).join('')}
+$('gRev').href=CLINIC.map;
+$('addRev').onclick=()=>{$('rForm').hidden=!$('rForm').hidden;if(!$('rForm').hidden)$('rText').focus()};
+$('rStars').onclick=e=>{const x=e.target.closest('[data-r]');if(x){rate=+x.dataset.r;drawRv()}};
+$('rForm').onsubmit=e=>{e.preventDefault();const t=$('rText').value.trim();if(t.length<5){$('rErr').textContent=w('اكتب تجربتك بكلمتين على الأقل','Please write a few words');return}
+const m=myRv();m.unshift({s:rate,n:$('rName').value.trim(),t});try{localStorage.setItem(RK,JSON.stringify(m.slice(0,20)))}catch(x){}
+$('rForm').reset();$('rErr').textContent='';$('rForm').hidden=true;drawRv()};
 
 /* الحجز */
+let last=null;
+const av=d=>L?d.en.split(' ')[1][0]:d.ini;
 function step(n){for(let i=1;i<=4;i++)$('s'+i).hidden=i!==n;document.querySelectorAll('.prog span').forEach((s,i)=>s.classList.toggle('on',i<n));$('sheet').querySelector('.panel').scrollTop=0}
-function open(pre={}){Object.assign(b,{dept:'dent',svc:null,doc:'any',date:null,time:null},pre);if(b.doc!=='any')b.dept=doc(b.doc).dept;$('sheet').hidden=false;document.body.style.overflow='hidden';draw1();step(1);if(b.svc&&b.doc!=='any'){draw2();step(2)}else if(b.svc){draw2();step(2)}}
+function open(pre={}){Object.assign(b,{dept:'dent',svc:null,doc:'any',date:null,time:null},pre);if(b.doc!=='any')b.dept=doc(b.doc).dept;$('sheet').hidden=false;document.body.style.overflow='hidden';draw1();step(1);if(b.svc){draw2();step(2)}}
 function close(){$('sheet').hidden=true;document.body.style.overflow=''}
 document.querySelectorAll('.open').forEach(x=>x.onclick=()=>open());
 $('close').onclick=close;$('sheet').onclick=e=>{if(e.target===$('sheet'))close()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)close()});
 document.querySelectorAll('[data-back]').forEach(x=>x.onclick=()=>step(+x.dataset.back));
 
-function draw1(){$('bDept').innerHTML=DEPTS.map(d=>`<button class="chip" data-d="${d.id}" aria-pressed="${b.dept===d.id}">${d.icon} ${d.name}</button>`).join('');
-$('bSvc').innerHTML=SVCS.filter(s=>s.dept===b.dept).map(s=>`<button class="opt" data-s="${s.id}" aria-pressed="${b.svc===s.id}"><span><b>${esc(s.name)}</b><small>${esc(s.desc)} · ${s.min} دقيقة</small></span><span class="price">${priceTxt(s)}</span></button>`).join('')}
+function draw1(){$('bDept').innerHTML=DEPTS.map(d=>`<button class="chip" data-d="${d.id}" aria-pressed="${b.dept===d.id}">${d.icon} ${nm(d)}</button>`).join('');
+$('bSvc').innerHTML=SVCS.filter(s=>s.dept===b.dept).sort((a,c)=>(c.pkg?1:0)-(a.pkg?1:0)).map(s=>`<button class="opt" data-s="${s.id}" aria-pressed="${b.svc===s.id}"><span><b>${esc(nm(s))}${s.pkg?`<span class="otag">${w('عرض','Offer')}</span>`:''}</b><small>${esc(dsc(s))} · ${mins(s.min)}</small></span><span class="price">${priceTxt(s)}</span></button>`).join('')}
 $('bDept').onclick=e=>{const t=e.target.closest('[data-d]');if(!t)return;if(b.dept!==t.dataset.d){b.dept=t.dataset.d;b.svc=null;b.doc='any'}draw1()};
 $('bSvc').onclick=e=>{const t=e.target.closest('[data-s]');if(!t)return;b.svc=t.dataset.s;$('e1').textContent='';draw1()};
-$('n1').onclick=()=>{if(!b.svc){$('e1').textContent='اختر الخدمة';return}if(b.doc!=='any'&&doc(b.doc).dept!==b.dept)b.doc='any';draw2();step(2)};
+$('n1').onclick=()=>{if(!b.svc){$('e1').textContent=w('اختر الخدمة','Choose a service');return}if(b.doc!=='any'&&doc(b.doc).dept!==b.dept)b.doc='any';draw2();step(2)};
 
 function days(){const out=[],d=new Date();for(let i=0;out.length<14;i++){const x=new Date(d);x.setDate(d.getDate()+i);out.push(x)}return out}
 function freeDoc(date,time){const ds=b.doc==='any'?DOCS.filter(d=>d.dept===b.dept):[doc(b.doc)];return ds.find(d=>!isTaken(date,d.id,time))}
 function past(date,time){const now=new Date();return date===ymd(now)&&time<=`${pad(now.getHours())}:${pad(now.getMinutes())}`}
 function draw2(){const ds=DOCS.filter(d=>d.dept===b.dept);
-$('bDoc').innerHTML=`<button class="dp" data-doc="any" aria-pressed="${b.doc==='any'}"><span class="av" style="background:var(--deep)">⚡</span><span><b>أي طبيب متاح</b><small>أقرب موعد</small></span></button>`+ds.map(d=>`<button class="dp" data-doc="${d.id}" aria-pressed="${b.doc===d.id}"><span class="av" style="background:${d.color}">${d.ini}</span><span><b>${esc(d.name)}</b><small>${esc(d.title)}</small></span></button>`).join('');
+$('bDoc').innerHTML=`<button class="dp" data-doc="any" aria-pressed="${b.doc==='any'}"><span class="av" style="background:var(--deep)">⚡</span><span><b>${w('أي طبيب متاح','Any available doctor')}</b><small>${w('أقرب موعد','Earliest slot')}</small></span></button>`+ds.map(d=>`<button class="dp" data-doc="${d.id}" aria-pressed="${b.doc===d.id}"><span class="av" style="background:${d.color}">${av(d)}</span><span><b>${esc(nm(d))}</b><small>${esc(ttl(d))}</small></span></button>`).join('');
 const list=days();if(!b.date||!list.some(x=>ymd(x)===b.date)){const f=list.find(x=>x.getDay()!==5&&slotsFor().some(t=>!past(ymd(x),t)&&freeDoc(ymd(x),t)));b.date=f?ymd(f):null}
-$('bDays').innerHTML=list.map(x=>{const s=ymd(x),off=x.getDay()===5,i=Math.round((x-new Date(ymd(new Date())+'T00:00'))/864e5);return `<button class="day" data-day="${s}" aria-pressed="${b.date===s}" ${off?'disabled':''}><small>${i===0?'اليوم':i===1?'بكرة':AR_DAYS[x.getDay()]}</small><b>${x.getDate()}</b><small>${off?'إجازة':AR_MONTHS[x.getMonth()]}</small></button>`}).join('');
+$('bDays').innerHTML=list.map(x=>{const s=ymd(x),off=x.getDay()===5,i=Math.round((x-new Date(ymd(new Date())+'T00:00'))/864e5);return `<button class="day" data-day="${s}" aria-pressed="${b.date===s}" ${off?'disabled':''}><small>${i===0?w('اليوم','Today'):i===1?w('بكرة','Tmrw'):L?EN_DAYS[x.getDay()]:AR_DAYS[x.getDay()]}</small><b>${x.getDate()}</b><small>${off?w('إجازة','Closed'):L?EN_MONTHS[x.getMonth()]:AR_MONTHS[x.getMonth()]}</small></button>`}).join('');
 drawTimes()}
-function drawTimes(){if(!b.date){$('bTimes').innerHTML='<p class="none">اختر يوم</p>';return}
-const sl=slotsFor(),grp=[['الفترة الصباحية',sl.filter(t=>t<'14:00')],['الفترة المسائية',sl.filter(t=>t>='16:00')]];let any=false;
-$('bTimes').innerHTML=grp.map(([n,ts])=>`<h5>${n}</h5><div class="tgrid">${ts.map(t=>{const ok=!past(b.date,t)&&freeDoc(b.date,t);if(ok)any=true;return `<button class="tm" data-t="${t}" aria-pressed="${b.time===t}" ${ok?'':'disabled'} aria-label="${t12(t)}${ok?'':' محجوز'}">${t12(t).replace(' ','\u00a0')}</button>`}).join('')}</div>`).join('');
-if(!any)$('bTimes').innerHTML='<p class="none">ما فيه أوقات متاحة في هاليوم، جرّب يوم ثاني</p>'}
+function drawTimes(){if(!b.date){$('bTimes').innerHTML=`<p class="none">${w('اختر يوم','Pick a day')}</p>`;return}
+const sl=slotsFor(),grp=[[w('الفترة الصباحية','Morning'),sl.filter(t=>t<'14:00')],[w('الفترة المسائية','Evening'),sl.filter(t=>t>='16:00')]];let any=false;
+$('bTimes').innerHTML=grp.map(([n,ts])=>`<h5>${n}</h5><div class="tgrid">${ts.map(t=>{const ok=!past(b.date,t)&&freeDoc(b.date,t);if(ok)any=true;return `<button class="tm" data-t="${t}" aria-pressed="${b.time===t}" ${ok?'':'disabled'} aria-label="${t12L(t,L)}${ok?'':w(' محجوز',' booked')}">${t12L(t,L).replace(' ','\u00a0')}</button>`}).join('')}</div>`).join('');
+if(!any)$('bTimes').innerHTML=`<p class="none">${w('ما فيه أوقات متاحة في هاليوم، جرّب يوم ثاني','No free slots this day, try another day')}</p>`}
 $('bDoc').onclick=e=>{const t=e.target.closest('[data-doc]');if(!t)return;b.doc=t.dataset.doc;b.time=null;draw2()};
 $('bDays').onclick=e=>{const t=e.target.closest('[data-day]');if(!t||t.disabled)return;b.date=t.dataset.day;b.time=null;draw2()};
-$('bTimes').onclick=e=>{const t=e.target.closest('[data-t]');if(!t||t.disabled)return;b.time=t.dataset.t;$('e2').textContent='';drawTimes()};
-$('n2').onclick=()=>{if(!b.time){$('e2').textContent='اختر الوقت';return}draw3();step(3)};
+$('bTimes').onclick=e=>{const t=e.target.closest('.tm');if(!t||t.disabled)return;b.time=t.dataset.t;$('e2').textContent='';drawTimes()};
+$('n2').onclick=()=>{if(!b.time){$('e2').textContent=w('اختر الوقت','Choose a time');return}draw3();step(3)};
 
 function chip(id,arr,key){$(id).innerHTML=arr.map(([v,t])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${b[key]===v}">${t}</button>`).join('');$(id).onclick=e=>{const c=e.target.closest('[data-v]');if(!c)return;b[key]=c.dataset.v==='true';chip(id,arr,key)}}
-function sumHtml(d){const s=svc(b.svc);return `<div><span>الخدمة</span><b>${esc(s.name)}</b></div><div><span>الطبيب</span><b>${esc(doc(d).name)}</b></div><div><span>الموعد</span><b>${dayLabel(b.date)} · ${t12(b.time)}</b></div><div><span>المدة</span><b>${s.min} دقيقة</b></div><div><span>السعر</span><b>${s.price?'يبدأ من '+s.price+' ر.س':'مجانًا'}</b></div>`}
-function draw3(){chip('bNew',[[true,'أول زيارة'],[false,'مراجع']],'isNew');chip('bIns',[[false,'لا، دفع مباشر'],[true,'إيه، عندي تأمين']],'ins');b._doc=b.doc==='any'?freeDoc(b.date,b.time).id:b.doc;$('sum').innerHTML=sumHtml(b._doc)}
+function sumHtml(x){const s=svc(x.svc);return `<div><span>${w('الخدمة','Service')}</span><b>${esc(nm(s))}</b></div><div><span>${w('الطبيب','Doctor')}</span><b>${esc(nm(doc(x.doc)))}</b></div><div><span>${w('الموعد','When')}</span><b>${dayLabelL(x.date,L)} · ${t12L(x.time,L)}</b></div><div><span>${w('المدة','Duration')}</span><b>${mins(s.min)}</b></div><div><span>${w('السعر','Price')}</span><b>${s.price?w('يبدأ من ','From ')+s.price+' '+cur():w('مجانًا','Free')}</b></div>`}
+function draw3(){chip('bNew',[[true,w('أول زيارة','First visit')],[false,w('مراجع','Returning')]],'isNew');chip('bIns',[[false,w('لا، دفع مباشر','No, self-pay')],[true,w('إيه، عندي تأمين','Yes, insured')]],'ins');b._doc=b.doc==='any'?freeDoc(b.date,b.time).id:b.doc;$('sum').innerHTML=sumHtml({svc:b.svc,doc:b._doc,date:b.date,time:b.time})}
 const bad=(id,m)=>{$('e3').textContent=m;$(id).focus();return false};
+function showDone(bk){const s=svc(bk.svc),d=doc(bk.doc),[y,mo,da]=bk.date.split('-').map(Number),[hh,mm]=bk.time.split(':').map(Number);
+$('bNo').textContent=bk.no;$('sum2').innerHTML=sumHtml(bk);
+const st=new Date(Date.UTC(y,mo-1,da,hh-3,mm)),en=new Date(st.getTime()+s.min*60000),f=x=>x.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+const title=`${w('موعد','Appointment:')} ${nm(s)} · ${cname()}`,det=`${w('مع','With')} ${nm(d)}\n${w('رقم الحجز','Booking no.')} ${bk.no}\n${w('موقع العيادة','Clinic location')}: ${CLINIC.map}\n${w('للتعديل أو الإلغاء','To change or cancel')}: wa.me/${CLINIC.wa}`;
+const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rukn//Rawnaq//AR','BEGIN:VEVENT',`UID:${bk.no}@rawnaq`,`DTSTAMP:${f(new Date())}`,`DTSTART:${f(st)}`,`DTEND:${f(en)}`,`SUMMARY:${title}`,`DESCRIPTION:${det.replace(/\n/g,'\\n')}`,`LOCATION:${w(CLINIC.addr,CLINIC.addr_en)}`,'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY',`DESCRIPTION:${title}`,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+$('ics').href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+$('gcal').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${f(st)}/${f(en)}&details=${encodeURIComponent(det)}&location=${encodeURIComponent(w(CLINIC.addr,CLINIC.addr_en))}`;
+$('waEdit').href=`https://wa.me/${CLINIC.wa}?text=${encodeURIComponent(w(`السلام عليكم، أبي أعدّل أو ألغي موعدي\nرقم الحجز: ${bk.no}\n${s.name} مع ${d.name}\n${dayLabel(bk.date)} الساعة ${t12(bk.time)}`,`Hello, I'd like to change or cancel my appointment\nBooking no.: ${bk.no}\n${s.en} with ${d.en}\n${dayLabelL(bk.date,1)} at ${t12L(bk.time,1)}`))}`}
 $('s3').onsubmit=e=>{e.preventDefault();$('e3').textContent='';
 const name=$('fName').value.trim(),ph=$('fPhone').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
-if(name.length<3)return bad('fName','اكتب اسمك الكامل');if(!/^05\d{8}$/.test(ph))return bad('fPhone','رقم الجوال لازم يبدأ بـ 05 ويكون 10 أرقام');
-if(isTaken(b.date,b._doc,b.time)){$('e3').textContent='انحجز هالوقت قبل شوي، اختر وقت ثاني';step(2);draw2();return}
+if(name.length<3)return bad('fName',w('اكتب اسمك الكامل','Enter your full name'));if(!/^05\d{8}$/.test(ph))return bad('fPhone',w('رقم الجوال لازم يبدأ بـ 05 ويكون 10 أرقام','Mobile must start with 05 and be 10 digits'));
+if(isTaken(b.date,b._doc,b.time)){$('e2').textContent=w('انحجز هالوقت قبل شوي، اختر وقت ثاني','That slot was just taken, pick another');b.time=null;step(2);draw2();return}
 const bk={no:'R-'+(10000+Math.floor(Date.now()/1000)%90000),date:b.date,time:b.time,doc:b._doc,svc:b.svc,name,phone:ph,isNew:b.isNew,ins:b.ins,note:$('fNote').value.trim().slice(0,300),st:'مؤكد',t:Date.now()};
-const D=loadDemo();D.bookings.push(bk);saveDemo(D);
-$('bNo').textContent=bk.no;$('sum2').innerHTML=sumHtml(bk.doc);
-const s=svc(bk.svc),d=doc(bk.doc),[y,mo,da]=bk.date.split('-').map(Number),[hh,mm]=bk.time.split(':').map(Number);
-const st=new Date(Date.UTC(y,mo-1,da,hh-3,mm)),en=new Date(st.getTime()+s.min*60000),f=x=>x.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-const title=`موعد ${s.name} · ${CLINIC.name}`,det=`مع ${d.name}\nرقم الحجز ${bk.no}\nللتعديل أو الإلغاء: wa.me/${CLINIC.wa}`;
-const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rukn//Rawnaq//AR','BEGIN:VEVENT',`UID:${bk.no}@rawnaq`,`DTSTAMP:${f(new Date())}`,`DTSTART:${f(st)}`,`DTEND:${f(en)}`,`SUMMARY:${title}`,`DESCRIPTION:${det.replace(/\n/g,'\\n')}`,`LOCATION:${CLINIC.addr}`,'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY',`DESCRIPTION:${title}`,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
-$('ics').href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
-$('gcal').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${f(st)}/${f(en)}&details=${encodeURIComponent(det)}&location=${encodeURIComponent(CLINIC.addr)}`;
-$('waEdit').href=`https://wa.me/${CLINIC.wa}?text=${encodeURIComponent(`السلام عليكم، أبي أعدّل أو ألغي موعدي\nرقم الحجز: ${bk.no}\n${s.name} مع ${d.name}\n${dayLabel(bk.date)} الساعة ${t12(bk.time)}`)}`;
-step(4)};
-$('again').onclick=()=>{$('s3').reset();open()};
+const D=loadDemo();D.bookings.push(bk);saveDemo(D);last=bk;showDone(bk);step(4)};
+$('again').onclick=()=>{$('s3').reset();b._doc=null;last=null;open()};
+applyLang();
 }
 </script>
 </body>

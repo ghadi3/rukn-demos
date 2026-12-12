@@ -108,7 +108,7 @@ function setSt(no,st){const D=loadDemo();D.st[no]=st;const b=D.bookings.find(x=>
 function wa(p){p=String(p).replace(/\D/g,'');return p.startsWith('05')?'966'+p.slice(1):p}
 
 function card(a){const s=STATUSES.indexOf(a.st),sv=svc(a.svc),d=doc(a.doc);
-const msg=`مرحبًا ${a.name} 👋\nنذكّرك بموعدك في ${CLINIC.name}\n🗓️ ${dayLabel(a.date)} الساعة ${t12(a.time)}\n🩺 ${sv.name} مع ${d.name}\nللتعديل أو الإلغاء رد على هالرسالة.`;
+const msg=`مرحبًا ${a.name} 👋\nنذكّرك بموعدك في ${CLINIC.name}\n🗓️ ${dayLabel(a.date)} الساعة ${t12(a.time)}\n🩺 ${sv.name} مع ${d.name}\n📍 موقع العيادة: ${CLINIC.map}\nللتعديل أو الإلغاء رد على هالرسالة.`;
 const B=(c,st,t)=>`<button class="${c}" data-no="${esc(a.no)}" data-st="${st}">${t}</button>`;
 let acts='';if(s===0)acts=B('y','وصل','✓ وصل')+B('ghost','لم يحضر','لم يحضر');else if(s===1)acts=B('bl','عند الطبيب','دخل عند الطبيب');else if(s===2)acts=B('g','انتهى','✓ انتهى');
 const remind=s===0?`<a class="wa${a._wa?' sent':''}" data-wa="${esc(a.no)}" href="https://wa.me/${wa(a.phone)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${a._wa?'✓ تم التذكير':'💬 ذكّره واتساب'}</a>`:'';

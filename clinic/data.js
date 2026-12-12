@@ -1,28 +1,32 @@
 // بيانات عيادات رونق (نموذج تجريبي من ركن): الأسماء والأسعار والمواعيد تجريبية
-const CLINIC = { name: 'عيادات رونق', wa: '966507409049', phone: '0507409049', addr: 'حي النخيل، طريق الملك فهد', map: 'https://maps.google.com/?q=18.2164,42.5053' };
+const CLINIC = { name: 'عيادات رونق', en: 'Rawnaq Clinics', addr_en: 'Al Nakheel, King Fahd Road', wa: '966507409049', phone: '0507409049', addr: 'حي النخيل، طريق الملك فهد', map: 'https://maps.google.com/?q=18.2164,42.5053' };
 
 const DEPTS = [
-  { id: 'dent', name: 'الأسنان', icon: '🦷' },
-  { id: 'derm', name: 'الجلدية والتجميل', icon: '✨' }
+  { id: 'dent', name: 'الأسنان', en: 'Dental', icon: '🦷' },
+  { id: 'derm', name: 'الجلدية والتجميل', en: 'Dermatology & Aesthetics', icon: '✨' }
 ];
 
 const DOCS = [
-  { id: 'd1', dept: 'dent', name: 'د. سارة العتيبي', title: 'أخصائية تجميل الأسنان', exp: 9, ini: 'س', color: '#0e9f8e' },
-  { id: 'd2', dept: 'dent', name: 'د. فهد القحطاني', title: 'استشاري تقويم الأسنان', exp: 14, ini: 'ف', color: '#2563eb' },
-  { id: 'd3', dept: 'derm', name: 'د. ريم الشهري', title: 'استشارية الأمراض الجلدية', exp: 12, ini: 'ر', color: '#c2417a' },
-  { id: 'd4', dept: 'derm', name: 'د. خالد الزهراني', title: 'أخصائي الليزر والتجميل غير الجراحي', exp: 8, ini: 'خ', color: '#b7791f' }
+  { id: 'd1', dept: 'dent', name: 'د. سارة العتيبي', en: 'Dr. Sarah Alotaibi', title: 'أخصائية تجميل الأسنان', title_en: 'Cosmetic Dentistry Specialist', exp: 9, ini: 'س', color: '#0e9f8e' },
+  { id: 'd2', dept: 'dent', name: 'د. فهد القحطاني', en: 'Dr. Fahad Alqahtani', title: 'استشاري تقويم الأسنان', title_en: 'Orthodontics Consultant', exp: 14, ini: 'ف', color: '#2563eb' },
+  { id: 'd3', dept: 'derm', name: 'د. ريم الشهري', en: 'Dr. Reem Alshehri', title: 'استشارية الأمراض الجلدية', title_en: 'Dermatology Consultant', exp: 12, ini: 'ر', color: '#c2417a' },
+  { id: 'd4', dept: 'derm', name: 'د. خالد الزهراني', en: 'Dr. Khalid Alzahrani', title: 'أخصائي الليزر والتجميل غير الجراحي', title_en: 'Laser & Non-surgical Aesthetics Specialist', exp: 8, ini: 'خ', color: '#b7791f' }
 ];
 
 const SVCS = [
-  { id: 's1', dept: 'dent', name: 'كشف واستشارة', min: 30, price: 100, desc: 'فحص شامل وخطة علاج واضحة.' },
-  { id: 's2', dept: 'dent', name: 'تنظيف وتلميع', min: 30, price: 250, desc: 'إزالة الجير والتصبغات.' },
-  { id: 's3', dept: 'dent', name: 'تبييض الأسنان', min: 60, price: 900, desc: 'جلسة تبييض في العيادة.' },
-  { id: 's4', dept: 'dent', name: 'حشوة تجميلية', min: 30, price: 300, desc: 'حشوة بلون السن.' },
-  { id: 's5', dept: 'dent', name: 'استشارة تقويم شفاف', min: 30, price: 150, desc: 'تقييم الحالة ومدة العلاج.' },
-  { id: 's6', dept: 'derm', name: 'استشارة جلدية', min: 30, price: 200, desc: 'تشخيص وخطة عناية.' },
-  { id: 's7', dept: 'derm', name: 'ليزر إزالة الشعر', min: 30, price: 400, desc: 'جلسة لمنطقة واحدة.' },
-  { id: 's8', dept: 'derm', name: 'جلسة نضارة', min: 60, price: 350, desc: 'تنظيف عميق وترطيب للبشرة.' },
-  { id: 's9', dept: 'derm', name: 'متابعة علاج', min: 30, price: 0, desc: 'للمراجعين خلال أسبوعين.' }
+  { id: 's1', dept: 'dent', name: 'كشف واستشارة', en: 'Check-up & Consultation', min: 30, price: 100, desc: 'فحص شامل وخطة علاج واضحة.', desc_en: 'Full exam and a clear treatment plan.' },
+  { id: 's2', dept: 'dent', name: 'تنظيف وتلميع', en: 'Cleaning & Polishing', min: 30, price: 250, desc: 'إزالة الجير والتصبغات.', desc_en: 'Tartar and stain removal.' },
+  { id: 's3', dept: 'dent', name: 'تبييض الأسنان', en: 'Teeth Whitening', min: 60, price: 900, desc: 'جلسة تبييض في العيادة.', desc_en: 'In-clinic whitening session.' },
+  { id: 's4', dept: 'dent', name: 'حشوة تجميلية', en: 'Cosmetic Filling', min: 30, price: 300, desc: 'حشوة بلون السن.', desc_en: 'Tooth-coloured filling.' },
+  { id: 's5', dept: 'dent', name: 'استشارة تقويم شفاف', en: 'Clear Aligners Consultation', min: 30, price: 150, desc: 'تقييم الحالة ومدة العلاج.', desc_en: 'Case assessment and treatment length.' },
+  { id: 's6', dept: 'derm', name: 'استشارة جلدية', en: 'Dermatology Consultation', min: 30, price: 200, desc: 'تشخيص وخطة عناية.', desc_en: 'Diagnosis and a care plan.' },
+  { id: 's7', dept: 'derm', name: 'ليزر إزالة الشعر', en: 'Laser Hair Removal', min: 30, price: 400, desc: 'جلسة لمنطقة واحدة.', desc_en: 'One area per session.' },
+  { id: 's8', dept: 'derm', name: 'جلسة نضارة', en: 'Glow Facial', min: 60, price: 350, desc: 'تنظيف عميق وترطيب للبشرة.', desc_en: 'Deep cleansing and hydration.' },
+  { id: 'p1', dept: 'dent', pkg: true, tag: 'الأكثر طلبًا', tag_en: 'Most popular', name: 'باقة الابتسامة', en: 'Smile Package', min: 90, price: 899, was: 1150, desc: 'تنظيف وتلميع مع تبييض في زيارة وحدة.', desc_en: 'Cleaning, polishing and whitening in one visit.', inc: [['تنظيف وتلميع', 'Cleaning & polishing'], ['تبييض الأسنان', 'Teeth whitening'], ['كشف مجاني', 'Free check-up']] },
+  { id: 'p2', dept: 'derm', pkg: true, tag: 'عرض الشهر', tag_en: 'Offer of the month', name: 'باقة النضارة', en: 'Glow Package', min: 90, price: 449, was: 550, desc: 'استشارة جلدية وجلسة نضارة.', desc_en: 'Skin consultation plus a glow facial.', inc: [['استشارة جلدية', 'Skin consultation'], ['جلسة نضارة', 'Glow facial'], ['خطة عناية للبيت', 'Home-care plan']] },
+  { id: 'p3', dept: 'derm', pkg: true, tag: 'وفّر 25%', tag_en: 'Save 25%', name: 'باقة ليزر 6 جلسات', en: 'Laser 6-Session Package', min: 30, price: 1799, was: 2400, desc: '6 جلسات ليزر لمنطقة وحدة، وتحجز أول جلسة الحين.', desc_en: '6 laser sessions for one area; book your first session now.', inc: [['6 جلسات ليزر', '6 laser sessions'], ['متابعة بعد كل جلسة', 'Follow-up after each session'], ['صالحة 8 شهور', 'Valid for 8 months']] },
+  { id: 'p4', dept: 'dent', pkg: true, tag: 'للعائلة', tag_en: 'For families', name: 'فحص العائلة', en: 'Family Check-up', min: 60, price: 299, was: 400, desc: 'كشف أسنان لـ 4 أفراد في موعد واحد.', desc_en: 'Dental check-up for 4 people in one visit.', inc: [['4 كشوفات', '4 check-ups'], ['تنظيف للأطفال', 'Kids cleaning'], ['خطة علاج لكل فرد', 'A plan for each person']] },
+  { id: 's9', dept: 'derm', name: 'متابعة علاج', en: 'Follow-up Visit', min: 30, price: 0, desc: 'للمراجعين خلال أسبوعين.', desc_en: 'For returning patients within two weeks.' }
 ];
 
 // أوقات الدوام: السبت إلى الخميس، والجمعة إجازة
@@ -52,3 +56,8 @@ const LS = 'rawnaq-demo';
 function loadDemo() { try { return JSON.parse(localStorage.getItem(LS)) || { bookings: [], st: {} }; } catch (e) { return { bookings: [], st: {} }; } }
 function saveDemo(d) { try { localStorage.setItem(LS, JSON.stringify(d)); } catch (e) { } }
 function isTaken(date, doc, time) { if (fakeBooked(date, doc, time)) return true; return loadDemo().bookings.some(b => b.date === date && b.doc === doc && b.time === time && b.st !== 'ملغي'); }
+
+const EN_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function dayLabelL(s, en) { if (!en) return dayLabel(s); const d = new Date(s + 'T12:00'); return `${EN_DAYS[d.getDay()]} ${d.getDate()} ${EN_MONTHS[d.getMonth()]}`; }
+function t12L(t, en) { if (!en) return t12(t); let [h, m] = t.split(':').map(Number); const ap = h < 12 ? 'AM' : 'PM'; h = h % 12 || 12; return `${h}:${pad(m)} ${ap}`; }
