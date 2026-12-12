@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الاستقبال · عيادات رونق</title>
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b2a36;--deep:#0b3b4a;--teal:#0e9f8e;--mint:#e7f7f4;--bg:#f3f8f7;--line:#dbe9e6;--mute:#5b7480;--ok:#1f9d55;--warn:#d9a400;--bad:#d33;--blue:#2563eb;--pur:#7c3aed}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+button,input,a{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.gate{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(700px 400px at 80% 0,#d9f3ee,transparent 60%)}
+.gate form{background:#fff;border-radius:24px;padding:28px 22px;width:min(380px,100%);text-align:center;box-shadow:0 20px 50px #0b3b4a1a}
+.gate h1{margin:6px 0 2px;font-size:24px;color:var(--deep)}
+.gate p{margin:0 0 16px;color:var(--mute)}
+.gate input{width:100%;font-size:30px;letter-spacing:12px;text-align:center;border:2px solid var(--line);border-radius:14px;padding:10px;direction:ltr}
+.gate input:focus{border-color:var(--teal);outline:none}
+.big{width:100%;margin-top:14px;background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:700;min-height:54px}
+.err{color:var(--bad);font-weight:600;min-height:1.4em;margin:10px 0 0}
+.hint{font-size:13px;color:var(--mute)}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:19px;margin:0;color:var(--deep);display:flex;gap:8px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);animation:live 2s infinite}
+@keyframes live{70%{box-shadow:0 0 0 8px #1f9d5500}0%{box-shadow:0 0 0 0 #1f9d5588}}
+.sp{flex:1}
+.hb{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;min-height:40px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.hb[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.daybar{display:flex;align-items:center;gap:8px;padding:14px 16px 0;flex-wrap:wrap}
+.daybar h2{margin:0 6px;font-size:20px;color:var(--deep)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px 0}
+.stats{display:flex;gap:8px;padding:12px 16px 0;flex-wrap:wrap}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:14px}
+.stats b{font-size:18px;margin-inline-start:4px}
+.demo{background:#fff8e6;border:1px solid #f1dfb0;border-radius:12px;padding:8px 12px;margin:12px 16px 0;font-size:14px}
+.list{padding:14px 16px 40px;display:grid;gap:10px;max-width:1100px}
+.slot{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:start}
+.tm{font-weight:700;color:var(--deep);padding-top:14px;text-align:center;direction:ltr;font-size:15px}
+.tm small{display:block;color:var(--mute);font-weight:500;font-size:12px;direction:rtl}
+.slot.now .tm{color:var(--teal)}
+.slot.now .tm::after{content:"الحين";display:block;font-size:11px;background:var(--teal);color:#fff;border-radius:6px;margin:4px auto 0;width:44px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.card{background:#fff;border-radius:16px;padding:12px 14px;border-inline-start:5px solid var(--line);box-shadow:0 2px 8px #0000000a}
+.card.s0{border-color:var(--teal)}.card.s1{border-color:var(--warn)}.card.s2{border-color:var(--blue)}.card.s3{border-color:var(--ok);opacity:.7}.card.s4{border-color:var(--bad);opacity:.6}.card.s5{opacity:.45}
+.card.fresh{animation:fr 1s 5}@keyframes fr{50%{box-shadow:0 0 0 6px #0e9f8e55}}
+.top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.top b{font-size:16px}
+.tag{font-size:12.5px;border-radius:999px;padding:1px 9px;background:var(--mint);font-weight:600;color:#0b7d70}
+.tag.new{background:#fde8f1;color:#b4235f}.tag.ins{background:#e8f0ff;color:var(--blue)}.tag.st{margin-inline-start:auto;background:#f1f5f9;color:var(--mute)}
+.who{font-size:14px;color:var(--mute);margin:4px 0}
+.who a{color:inherit;direction:ltr;display:inline-block}
+.note{font-size:13.5px;background:#fff8e6;border-radius:8px;padding:4px 8px;margin:4px 0}
+.acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.acts button,.acts a{flex:1 1 auto;border:0;border-radius:10px;padding:9px 10px;font-weight:700;font-size:14px;min-height:42px;color:#fff;background:var(--teal);text-decoration:none;text-align:center}
+.acts .y{background:var(--warn)}.acts .bl{background:var(--blue)}.acts .g{background:var(--ok)}
+.acts .ghost{flex:0 0 auto;background:none;color:var(--bad);border:1.5px solid var(--bad)}
+.acts .wa{background:#25d366}.acts .wa.sent{background:none;color:var(--ok);border:1.5px solid var(--ok)}
+.free{border:1.5px dashed var(--line);border-radius:14px;color:var(--mute);font-size:13.5px;padding:10px 14px}
+.empty{color:var(--mute);text-align:center;padding:40px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .3s;z-index:9;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:600px){.slot{grid-template-columns:62px 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="gate" id="gate"><form id="pinForm">
+<div style="font-size:40px">🩺</div><h1>شاشة الاستقبال</h1><p>عيادات رونق · اكتب رمز الدخول</p>
+<input id="pin" type="password" inputmode="numeric" maxlength="8" aria-label="رمز الدخول" autocomplete="off">
+<button class="big" type="submit">دخول</button>
+<p class="err" id="perr" role="alert"></p><p class="hint">للتجربة اكتب 1234</p>
+</form></div>
+
+<div id="app" hidden>
+<header><h1><span class="dot"></span> استقبال رونق</h1><span class="sp"></span>
+<button class="hb" id="snd" aria-pressed="true">🔔 الصوت</button>
+<button class="hb" id="hideFree" aria-pressed="false">إخفاء الفاضي</button>
+<a class="hb" href="index.html" target="_blank">🌐 صفحة الحجز</a>
+<button class="hb" id="out">خروج</button></header>
+<div class="demo">وضع تجريبي: المواعيد هنا وهمية، ومعها أي حجز تسويه من صفحة الحجز على نفس الجهاز.</div>
+<div class="daybar"><button class="hb" id="prev" aria-label="اليوم السابق">→</button><h2 id="dayT"></h2><button class="hb" id="next" aria-label="اليوم التالي">←</button><button class="hb" id="today">اليوم</button></div>
+<div class="chips" id="docF"></div>
+<div class="stats" id="stats"></div>
+<div class="list" id="list"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svc=id=>SVCS.find(s=>s.id===id),doc=id=>DOCS.find(d=>d.id===id);
+let day=ymd(new Date()),dF='all',sound=true,hideFree=false,actx,known=null,wl;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2500)}
+function beep(){if(!sound||!actx)return;let t=actx.currentTime;for(const f of [784,1047,1319]){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.45,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.4);t+=.16}}
+
+function appts(date){const D=loadDemo(),out=[];
+for(const d of DOCS)for(const t of slotsFor())if(fakeBooked(date,d.id,t)){const a=fakeAppt(date,d.id,t);a.st=D.st[a.no]||a.st;out.push(a)}
+for(const b of D.bookings)if(b.date===date){out.push({...b,st:D.st[b.no]||b.st})}
+return out.filter(a=>dF==='all'||a.doc===dF).sort((a,b)=>a.time.localeCompare(b.time)||a.doc.localeCompare(b.doc))}
+function setSt(no,st){const D=loadDemo();D.st[no]=st;const b=D.bookings.find(x=>x.no===no);if(b)b.st=st;saveDemo(D);draw();toast(`${no}: ${st}`)}
+function wa(p){p=String(p).replace(/\D/g,'');return p.startsWith('05')?'966'+p.slice(1):p}
+
+function card(a){const s=STATUSES.indexOf(a.st),sv=svc(a.svc),d=doc(a.doc);
+const msg=`مرحبًا ${a.name} 👋\nنذكّرك بموعدك في ${CLINIC.name}\n🗓️ ${dayLabel(a.date)} الساعة ${t12(a.time)}\n🩺 ${sv.name} مع ${d.name}\nللتعديل أو الإلغاء رد على هالرسالة.`;
+const B=(c,st,t)=>`<button class="${c}" data-no="${esc(a.no)}" data-st="${st}">${t}</button>`;
+let acts='';if(s===0)acts=B('y','وصل','✓ وصل')+B('ghost','لم يحضر','لم يحضر');else if(s===1)acts=B('bl','عند الطبيب','دخل عند الطبيب');else if(s===2)acts=B('g','انتهى','✓ انتهى');
+const remind=s===0?`<a class="wa${a._wa?' sent':''}" data-wa="${esc(a.no)}" href="https://wa.me/${wa(a.phone)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${a._wa?'✓ تم التذكير':'💬 ذكّره واتساب'}</a>`:'';
+return `<article class="card s${s}${a._fresh?' fresh':''}"><div class="top"><b>${esc(a.name)}</b>${a.isNew?'<span class="tag new">أول زيارة</span>':''}${a.ins?'<span class="tag ins">تأمين</span>':''}<span class="tag st">${esc(a.st)}</span></div>
+<div class="who">🩺 ${esc(sv.name)} · <span style="color:${d.color};font-weight:600">${esc(d.name)}</span> · ${sv.min} د<br>📞 <a href="tel:${esc(a.phone)}">${esc(a.phone)}</a> · #${esc(a.no)}${a.fake?'':' · <b style="color:var(--teal)">حجز من الموقع</b>'}</div>
+${a.note?`<div class="note">📝 ${esc(a.note)}</div>`:''}${acts||remind?`<div class="acts">${remind}${acts}</div>`:''}</article>`}
+
+const sentWa=new Set(),fresh=new Set();
+function draw(){const list=appts(day);list.forEach(a=>{a._wa=sentWa.has(a.no);a._fresh=fresh.has(a.no)});
+$('dayT').textContent=(day===ymd(new Date())?'اليوم · ':'')+dayLabel(day);
+$('docF').innerHTML=[['all','كل الأطباء']].concat(DOCS.map(d=>[d.id,d.name])).map(([v,t])=>`<button class="hb" data-f="${v}" aria-pressed="${dF===v}">${esc(t)}</button>`).join('');
+const n=s=>list.filter(a=>a.st===s).length,live=list.filter(a=>a.st!=='ملغي');
+$('stats').innerHTML=`<div>مواعيد اليوم<b>${live.length}</b></div><div>بالانتظار<b>${n('مؤكد')}</b></div><div>في العيادة<b>${n('وصل')+n('عند الطبيب')}</b></div><div>انتهى<b>${n('انتهى')}</b></div><div>لم يحضر<b>${n('لم يحضر')}</b></div>`;
+if(new Date(day+'T12:00').getDay()===5){$('list').innerHTML='<p class="empty">الجمعة إجازة 🌙</p>';return}
+const now=new Date(),nowT=`${pad(now.getHours())}:${pad(now.getMinutes()<30?0:30)}`,isToday=day===ymd(now);
+$('list').innerHTML=slotsFor().map(t=>{const at=list.filter(a=>a.time===t);if(!at.length&&hideFree)return'';
+return `<div class="slot${isToday&&t===nowT?' now':''}"><div class="tm">${t12(t).split(' ')[0]}<small>${t12(t).split(' ')[1]==='ص'?'صباحًا':'مساءً'}</small></div><div class="cards">${at.length?at.map(card).join(''):'<div class="free">فاضي</div>'}</div></div>`}).join('')||'<p class="empty">ما فيه مواعيد</p>';
+const nowEl=document.querySelector('.slot.now');if(nowEl&&!draw._scrolled){draw._scrolled=1;setTimeout(()=>nowEl.scrollIntoView({block:'center'}),100)}}
+
+function check(){const D=loadDemo(),ids=new Set(D.bookings.map(b=>b.no));if(known){const nw=[...ids].filter(x=>!known.has(x));if(nw.length){nw.forEach(x=>fresh.add(x));const b=D.bookings.find(x=>x.no===nw[0]);beep();navigator.vibrate&&navigator.vibrate([300,150,300]);toast(`🔔 حجز جديد: ${b.name} · ${dayLabel(b.date)} ${t12(b.time)}`);if(b.date!==day)day=b.date}}known=ids;draw()}
+window.addEventListener('storage',e=>{if(e.key===LS)check()});setInterval(check,4000);setInterval(draw,60000);
+
+$('list').onclick=e=>{const w=e.target.closest('a[data-wa]');if(w){sentWa.add(w.dataset.wa);setTimeout(draw,300);return}const b=e.target.closest('button[data-st]');if(!b)return;
+if(b.dataset.st==='لم يحضر'&&!confirm('تسجّله لم يحضر؟'))return;fresh.delete(b.dataset.no);setSt(b.dataset.no,b.dataset.st)};
+$('docF').onclick=e=>{const b=e.target.closest('[data-f]');if(b){dF=b.dataset.f;draw()}};
+const shift=n=>{const d=new Date(day+'T12:00');d.setDate(d.getDate()+n);day=ymd(d);draw._scrolled=0;draw()};
+$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);$('today').onclick=()=>{day=ymd(new Date());draw._scrolled=0;draw()};
+$('snd').onclick=()=>{sound=!sound;$('snd').setAttribute('aria-pressed',sound);$('snd').textContent=sound?'🔔 الصوت':'🔕 الصوت';if(sound)beep()};
+$('hideFree').onclick=()=>{hideFree=!hideFree;$('hideFree').setAttribute('aria-pressed',hideFree);draw()};
+$('out').onclick=()=>{$('app').hidden=true;$('gate').hidden=false;$('pin').value=''};
+$('pinForm').onsubmit=async e=>{e.preventDefault();if($('pin').value.trim()!=='1234'){$('perr').textContent='الرمز غلط';return}
+try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(x){}beep();try{wl=await navigator.wakeLock.request('screen')}catch(x){}
+$('gate').hidden=true;$('app').hidden=false;check()};
+}
+</script>
+</body>
+</html>
