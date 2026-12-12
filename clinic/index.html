@@ -100,6 +100,16 @@ h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;color:var(--deep)}
 .pp b{font-size:28px;color:var(--deep)}.pp s{color:var(--mute)}.pp em{font-style:normal;background:#e7f7f4;color:#0b7d70;border-radius:8px;padding:0 8px;font-weight:700;font-size:14px}
 .pk .btn{width:100%}
 .otag{font-size:12px;background:#fde8c8;color:#8a5a0c;border-radius:999px;padding:1px 8px;margin-inline-start:6px;font-weight:700}
+.status{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14.5px;margin-inline-start:8px}
+.status i{width:10px;height:10px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 0 #1f9d5588;animation:pl 2s infinite}
+.status.off i{background:#d33;animation:none}
+@keyframes pl{70%{box-shadow:0 0 0 8px #1f9d5500}}
+.status small{color:var(--mute);font-weight:500}
+.hours tr.today td{color:var(--teal);font-weight:700}
+.hours tr.today td:first-child::after{content:attr(data-today);font-size:12px;background:var(--mint);color:#0b7d70;border-radius:999px;padding:1px 8px;margin-inline-start:6px}
+.shift{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+.shift span{background:var(--mint);color:#0b7d70;border-radius:10px;padding:4px 10px;font-size:14px;font-weight:600}
+.dnote{font-size:13.5px;color:var(--mute);margin:8px 0 0}
 .docs{background:linear-gradient(#fff,#f2faf8)}
 .doc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;text-align:center}
 .doc .av{width:76px;height:76px;font-size:30px;margin:0 auto 10px}
@@ -185,7 +195,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 <header class="hero"><div class="wrap">
 <div>
-<span class="pill" data-t="pill">🦷 أسنان · ✨ جلدية وتجميل</span>
+<span class="pill" data-t="pill">🦷 أسنان · ✨ جلدية وتجميل</span><span class="status" id="st1"></span>
 <h1 data-h="h1">احجز موعدك <em>خلال دقيقة</em>، بدون انتظار على الخط</h1>
 <p class="lead" data-t="lead">اختر الخدمة والطبيب والوقت اللي يناسبك، ويوصلك تأكيد وتذكير بموعدك على جوالك.</p>
 <div class="cta"><button class="btn b1 open" data-t="bookNow">📅 احجز موعدك الحين</button><a class="btn b2" href="#services" data-t="seeS">شوف الخدمات</a></div>
@@ -240,7 +250,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <section id="visit"><div class="wrap">
 <h2 data-t="vH">الموقع والدوام</h2><p class="sub" id="addr"></p>
 <div class="visit">
-<div class="box"><table class="hours"><tr><td data-t="hr1">السبت إلى الخميس</td><td data-t="hr2">10 ص إلى 2 م · 4 م إلى 10 م</td></tr><tr><td data-t="hr3">الجمعة</td><td data-t="hr4">إجازة</td></tr></table>
+<div class="box"><span class="status" id="st2" style="margin:0 0 12px"></span><table class="hours" id="hoursT"></table>
 <div class="cta" style="margin-top:16px"><a class="btn b2" id="mapBtn" target="_blank" rel="noopener" data-t="mapB">📍 افتح في الخرائط</a></div></div>
 <div class="box"><h3 style="margin:0 0 6px" data-t="qH">عندك سؤال؟</h3><p style="margin:0 0 14px;color:var(--mute)" data-t="qP">عن التأمين أو الأسعار أو أي خدمة، كلّمنا واتساب ونرد عليك.</p>
 <div class="cta"><a class="btn b1" id="waAsk" target="_blank" rel="noopener" data-t="waB">💬 واتساب</a><a class="btn b2" id="callBtn" data-t="callB">📞 اتصال</a></div></div>
@@ -266,6 +276,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <span class="lbl" data-t="lDoc">الطبيب</span><div class="docpick" id="bDoc"></div>
 <span class="lbl" data-t="lDay">اليوم</span><div class="days" id="bDays"></div>
 <div class="times" id="bTimes"></div>
+<p class="dnote" id="dNote"></p>
 <p class="err" id="e2" role="alert"></p>
 <div class="nav2"><button class="btn b2" data-back="1" data-t="back">رجوع</button><button class="btn b1" id="n2" data-t="n2">التالي: بياناتك</button></div>
 </div>
@@ -309,7 +320,7 @@ samp:['نموذج: هنا تظهر تقييمات مرضى العيادة الح
 nS:['الخدمات','Services'],nD:['الأطباء','Doctors'],nV:['الموقع والدوام','Visit us'],book:['احجز موعد','Book'],pill:['🦷 أسنان · ✨ جلدية وتجميل','🦷 Dental · ✨ Dermatology'],
 h1:['احجز موعدك <em>خلال دقيقة</em>، بدون انتظار على الخط','Book your visit <em>in a minute</em>, no waiting on the phone'],
 lead:['اختر الخدمة والطبيب والوقت اللي يناسبك، ويوصلك تأكيد وتذكير بموعدك على جوالك.','Pick the service, doctor and time that suits you, and get a confirmation and reminder on your phone.'],
-bookNow:['📅 احجز موعدك الحين','📅 Book now'],seeS:['شوف الخدمات','See services'],tr1:['مواعيد مسائية لين 10 م','Evening slots until 10 PM'],tr2:['تذكير على تقويمك','Calendar reminder'],tr3:['نستقبل التأمين','Insurance accepted'],
+bookNow:['📅 احجز موعدك الحين','📅 Book now'],seeS:['شوف الخدمات','See services'],tr1:['مواعيد صباحية ومسائية لين 10 م','Morning & evening, until 10 PM'],tr2:['تذكير على تقويمك','Calendar reminder'],tr3:['نستقبل التأمين','Insurance accepted'],
 mNext:['موعدك القادم','Your next visit'],mDoc:['د. سارة العتيبي','Dr. Sarah Alotaibi'],mSvc:['تنظيف وتلميع · 30 دقيقة','Cleaning & Polishing · 30 min'],mBadge:['🔔 تذكير قبل موعدك بساعتين','🔔 Reminder 2 hours before'],
 sH:['خدماتنا','Our services'],sP:['الأسعار تبدأ من، والطبيب يحدد الخطة المناسبة لك في الكشف.','Prices are starting rates; your doctor sets the right plan at your visit.'],
 dH:['أطباؤنا','Our doctors'],dP:['اختر طبيبك واحجز معه مباشرة.','Choose your doctor and book directly.'],hH:['كيف تحجز؟','How to book'],hP:['ثلاث خطوات وخلاص.','Three quick steps.'],
@@ -337,7 +348,7 @@ document.querySelectorAll('[data-t]').forEach(e=>{const k=T[e.dataset.t];if(k)e.
 document.querySelectorAll('[data-h]').forEach(e=>{const k=T[e.dataset.h];if(k)e.innerHTML=k[L]});
 document.querySelectorAll('[data-p]').forEach(e=>{const k=T[e.dataset.p];if(k)e.placeholder=k[L]});
 $('lang').textContent=L?'عربي':'EN';$('lang').setAttribute('aria-label',L?'العربية':'English');
-$('addr').textContent=w(CLINIC.addr,CLINIC.addr_en);drawSvcs();drawPk();drawDocs();if(typeof drawRv==='function')drawRv();
+$('addr').textContent=w(CLINIC.addr,CLINIC.addr_en);drawSvcs();drawPk();drawDocs();drawHours();if(typeof drawRv==='function')drawRv();
 if(!$('sheet').hidden){if(!$('s1').hidden)draw1();if(!$('s2').hidden)draw2();if(!$('s3').hidden)draw3();if(!$('s4').hidden&&last)showDone(last)}}
 $('lang').onclick=()=>{L=1-L;try{localStorage.setItem('rawnaq-lang',L?'en':'ar')}catch(e){}applyLang()};
 
@@ -369,6 +380,19 @@ $('rStars').onclick=e=>{const x=e.target.closest('[data-r]');if(x){rate=+x.datas
 $('rForm').onsubmit=e=>{e.preventDefault();const t=$('rText').value.trim();if(t.length<5){$('rErr').textContent=w('اكتب تجربتك بكلمتين على الأقل','Please write a few words');return}
 const m=myRv();m.unshift({s:rate,n:$('rName').value.trim(),t});try{localStorage.setItem(RK,JSON.stringify(m.slice(0,20)))}catch(x){}
 $('rForm').reset();$('rErr').textContent='';$('rForm').hidden=true;drawRv()};
+
+
+/* الدوام: يتحدث لحاله حسب الوقت */
+function hm(h){return t12L(`${pad(h)}:00`,L).replace(":00","")}
+function openState(){const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();
+if(d!==5)for(const [a,c] of SHIFTS){if(m>=a*60&&m<c*60)return {open:1,txt:w('مفتوح الحين','Open now'),sub:w(`يسكّر ${hm(c)}`,`Closes ${hm(c)}`)};if(m<a*60)return {open:0,txt:w('مسكّر الحين','Closed now'),sub:w(`يفتح اليوم ${hm(a)}`,`Opens today ${hm(a)}`)}}
+const nx=new Date(n);nx.setDate(n.getDate()+1);while(nx.getDay()===5)nx.setDate(nx.getDate()+1);const tm=nx.getDate()===new Date(n.getTime()+864e5).getDate();
+return {open:0,txt:w('مسكّر الحين','Closed now'),sub:w(`يفتح ${tm?'بكرة':(L?EN_DAYS:AR_DAYS)[nx.getDay()]} ${hm(SHIFTS[0][0])}`,`Opens ${tm?'tomorrow':EN_DAYS[nx.getDay()]} ${hm(SHIFTS[0][0])}`)}}
+function drawHours(){const o=openState();for(const id of ['st1','st2']){const e=$(id);e.classList.toggle('off',!o.open);e.innerHTML=`<i></i>${o.txt} <small>· ${o.sub}</small>`}
+const order=[6,0,1,2,3,4,5],td=new Date().getDay(),sh=SHIFTS.map(([a,c])=>`${hm(a)} – ${hm(c)}`).join(w(' و ',' & '));
+$('hoursT').innerHTML=order.map(d=>`<tr class="${d===td?'today':''}" ><td data-today="${w('اليوم','Today')}">${(L?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:AR_DAYS)[d]}</td><td>${d===5?w('إجازة','Closed'):sh}</td></tr>`).join('');
+$('dNote').innerHTML=`🕒 ${w('دوامنا','Our hours')}: ${w('السبت إلى الخميس','Sat to Thu')} · ${sh} · ${w('الجمعة إجازة','Friday closed')}`}
+setInterval(drawHours,60000);
 
 /* الحجز */
 let last=null;
