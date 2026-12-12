@@ -48,7 +48,7 @@ const LN = ['الشهري', 'القحطاني', 'العسيري', 'الغامد�
 function fakeBooked(date, doc, time) { return hash(date + doc + time) % 3 === 0; }
 function fakeAppt(date, doc, time) {
   const h = hash(date + doc + time), sv = SVCS.filter(s => s.dept === DOCS.find(d => d.id === doc).dept);
-  return { no: 'R-' + (10000 + h % 90000), date, time, doc, svc: sv[h % sv.length].id, name: FN[h % FN.length] + ' ' + LN[(h >> 4) % LN.length],
+  return { no: 'R-' + (10000 + h % 90000), date, time, doc, svc: sv[h % sv.length].id, name: FN[h % FN.length] + ' ' + LN[(h >>> 4) % LN.length],
     phone: '05' + String(10000000 + h % 89999999), isNew: h % 4 === 0, ins: h % 3 === 0, note: '', st: 'مؤكد', fake: true };
 }
 
