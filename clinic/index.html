@@ -55,7 +55,12 @@ h1 em{font-style:normal;color:var(--teal)}
 .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px;flex:none}
 .mrow b{display:block}.mrow small{color:var(--mute)}
 .mslots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
-.mslots span{border:1.5px solid var(--line);border-radius:10px;text-align:center;padding:7px 0;font-size:14px;color:var(--mute)}
+.mslots button{border:1.5px solid var(--line);background:#fff;border-radius:10px;text-align:center;padding:8px 0;font-size:14px;color:var(--ink);font-weight:600;min-height:42px}
+.mslots button:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+.mtabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.mtabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;color:var(--mute);min-height:36px}.mtabs button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.mfoot{font-size:13px;color:var(--mute);margin:10px 0 0}
+.cd{font-size:28px;font-weight:700;color:var(--teal);margin:12px 0 4px}
+.macts{display:grid;gap:8px;margin-top:12px}
 .mslots .x{text-decoration:line-through;opacity:.4}
 .mslots .on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
 .badge{position:absolute;inset-inline-start:-16px;bottom:-16px;background:var(--deep);color:#fff;border-radius:16px;padding:10px 14px;font-size:14px;box-shadow:0 12px 30px #0b3b4a44;display:flex;gap:8px;align-items:center}
@@ -201,12 +206,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <div class="cta"><button class="btn b1 open" data-t="bookNow">📅 احجز موعدك الحين</button><a class="btn b2" href="#services" data-t="seeS">شوف الخدمات</a></div>
 <div class="trust"><span><b>✓</b> <i data-t="tr1">مواعيد مسائية لين 10 م</i></span><span><b>✓</b> <i data-t="tr2">تذكير على تقويمك</i></span><span><b>✓</b> <i data-t="tr3">نستقبل التأمين</i></span></div>
 </div>
-<div class="mock" aria-hidden="true">
-<h4 data-t="mNext">موعدك القادم</h4>
-<div class="mrow"><span class="av" style="background:#0e9f8e">س</span><div><b data-t="mDoc">د. سارة العتيبي</b><small data-t="mSvc">تنظيف وتلميع · 30 دقيقة</small></div></div>
-<div class="mslots"><span class="x">4:00</span><span>4:30</span><span class="on">5:00</span><span class="x">5:30</span><span>6:00</span><span class="x">6:30</span><span>7:00</span><span>7:30</span></div>
-<div class="badge" data-t="mBadge">🔔 تذكير قبل موعدك بساعتين</div>
-</div>
+<div class="mock" id="mock"></div>
 </div></header>
 
 <section id="services"><div class="wrap">
@@ -348,7 +348,7 @@ document.querySelectorAll('[data-t]').forEach(e=>{const k=T[e.dataset.t];if(k)e.
 document.querySelectorAll('[data-h]').forEach(e=>{const k=T[e.dataset.h];if(k)e.innerHTML=k[L]});
 document.querySelectorAll('[data-p]').forEach(e=>{const k=T[e.dataset.p];if(k)e.placeholder=k[L]});
 $('lang').textContent=L?'عربي':'EN';$('lang').setAttribute('aria-label',L?'العربية':'English');
-$('addr').textContent=w(CLINIC.addr,CLINIC.addr_en);drawSvcs();drawPk();drawDocs();drawHours();if(typeof drawRv==='function')drawRv();
+$('addr').textContent=w(CLINIC.addr,CLINIC.addr_en);drawSvcs();drawPk();drawDocs();drawHours();drawMock();if(typeof drawRv==='function')drawRv();
 if(!$('sheet').hidden){if(!$('s1').hidden)draw1();if(!$('s2').hidden)draw2();if(!$('s3').hidden)draw3();if(!$('s4').hidden&&last)showDone(last)}}
 $('lang').onclick=()=>{L=1-L;try{localStorage.setItem('rawnaq-lang',L?'en':'ar')}catch(e){}applyLang()};
 
@@ -396,6 +396,24 @@ setInterval(drawHours,60000);
 
 /* الحجز */
 let last=null;
+/* بطاقة الواجهة: موعدك القادم لو عندك حجز، وإلا أقرب المواعيد المتاحة فعلًا */
+let mDoc='d1';
+function upcoming(){const now=new Date(),k=`${ymd(now)} ${pad(now.getHours())}:${pad(now.getMinutes())}`;return loadDemo().bookings.filter(x=>x.st!=='ملغي'&&`${x.date} ${x.time}`>k).sort((a,c)=>(a.date+a.time).localeCompare(c.date+c.time))[0]}
+function nextFree(docId,n){const out=[],d=new Date();for(let i=0;i<14&&out.length<n;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(x.getDay()===5)continue;const ds=ymd(x);for(const t of slotsFor()){if(out.length>=n)break;if(!past(ds,t)&&!isTaken(ds,docId,t))out.push([ds,t])}}return out}
+function drawMock(){const u=upcoming();if(u){const sv=svc(u.svc),dc=doc(u.doc),ms=new Date(u.date+'T'+u.time)-new Date(),hrs=Math.floor(ms/36e5),dd=Math.floor(hrs/24);
+$('mock').innerHTML=`<h4>${w('موعدك القادم','Your next visit')}</h4><div class="mrow"><span class="av" style="background:${dc.color}">${av(dc)}</span><div><b>${esc(nm(dc))}</b><small>${esc(nm(sv))} · ${mins(sv.min)}</small></div></div>
+<div class="cd">${dd>=1?w(`بعد ${dd} يوم`,`In ${dd} day${dd>1?'s':''}`):hrs>=1?w(`بعد ${hrs} ساعة`,`In ${hrs} h`):w('بعد أقل من ساعة','In under an hour')}</div><small style="color:var(--mute)">${dayLabelL(u.date,L)} · ${t12L(u.time,L)} · #${esc(u.no)}</small>
+<div class="macts"><button class="btn b1" id="mShow">${w('تفاصيل الموعد','Appointment details')}</button></div>`;
+$('mShow').onclick=()=>{last=u;$('sheet').hidden=false;document.body.style.overflow='hidden';showDone(u);step(4)};return}
+const dc=doc(mDoc),fr=nextFree(mDoc,8);
+$('mock').innerHTML=`<h4>${w('أقرب المواعيد المتاحة','Next available slots')}</h4><div class="mtabs">${DOCS.map(d=>`<button data-md="${d.id}" aria-pressed="${d.id===mDoc}">${esc(nm(d).replace(/^(د\. |Dr\. )/,''))}</button>`).join('')}</div>
+<div class="mrow"><span class="av" style="background:${dc.color}">${av(dc)}</span><div><b>${esc(nm(dc))}</b><small>${esc(ttl(dc))}</small></div></div>
+<div class="mslots">${fr.map(([d,t])=>`<button data-d="${d}" data-tm="${t}" aria-label="${dayLabelL(d,L)} ${t12L(t,L)}"><small style="display:block;font-weight:500;color:var(--mute);font-size:11.5px">${d===ymd(new Date())?w('اليوم','Today'):dayLabelL(d,L).split(' ').slice(0,2).join(' ')}</small>${t12L(t,L).split(' ')[0]}<small style="font-size:11px"> ${t12L(t,L).split(' ')[1]}</small></button>`).join('')}</div>
+<p class="mfoot">${w('اضغط على أي وقت واحجزه مباشرة 👆','Tap any time to book it 👆')}</p>`}
+$('mock').onclick=e=>{const t=e.target.closest('[data-md]');if(t){mDoc=t.dataset.md;drawMock();return}const sl=e.target.closest('[data-tm]');if(!sl)return;const d=doc(mDoc),first=SVCS.find(x=>x.dept===d.dept&&!x.pkg);
+open({dept:d.dept,doc:d.id,svc:first.id});b.date=sl.dataset.d;b.time=sl.dataset.tm;draw2();step(2)};
+setInterval(()=>{if(document.visibilityState==='visible')drawMock()},60000);
+
 const av=d=>L?d.en.split(' ')[1][0]:d.ini;
 function step(n){for(let i=1;i<=4;i++)$('s'+i).hidden=i!==n;document.querySelectorAll('.prog span').forEach((s,i)=>s.classList.toggle('on',i<n));$('sheet').querySelector('.panel').scrollTop=0}
 function open(pre={}){Object.assign(b,{dept:'dent',svc:null,doc:'any',date:null,time:null},pre);if(b.doc!=='any')b.dept=doc(b.doc).dept;$('sheet').hidden=false;document.body.style.overflow='hidden';draw1();step(1);if(b.svc){draw2();step(2)}}
@@ -445,7 +463,7 @@ const name=$('fName').value.trim(),ph=$('fPhone').value.replace(/[٠-٩]/g,d=>'�
 if(name.length<3)return bad('fName',w('اكتب اسمك الكامل','Enter your full name'));if(!/^05\d{8}$/.test(ph))return bad('fPhone',w('رقم الجوال لازم يبدأ بـ 05 ويكون 10 أرقام','Mobile must start with 05 and be 10 digits'));
 if(isTaken(b.date,b._doc,b.time)){$('e2').textContent=w('انحجز هالوقت قبل شوي، اختر وقت ثاني','That slot was just taken, pick another');b.time=null;step(2);draw2();return}
 const bk={no:'R-'+(10000+Math.floor(Date.now()/1000)%90000),date:b.date,time:b.time,doc:b._doc,svc:b.svc,name,phone:ph,isNew:b.isNew,ins:b.ins,note:$('fNote').value.trim().slice(0,300),st:'مؤكد',t:Date.now()};
-const D=loadDemo();D.bookings.push(bk);saveDemo(D);last=bk;showDone(bk);step(4)};
+const D=loadDemo();D.bookings.push(bk);saveDemo(D);last=bk;showDone(bk);step(4);drawMock()};
 $('again').onclick=()=>{$('s3').reset();b._doc=null;last=null;open()};
 applyLang();
 }
