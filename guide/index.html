@@ -64,6 +64,8 @@ footer{text-align:center;color:var(--m);font-size:.85rem;margin-top:24px}
   <h2><span class="n">1</span> روابطك</h2>
   <div class="link"><div><b>موقعك للزباين: انشره في إنستقرام وقوقل ماب</b><a id="l1" target="_blank"></a></div><button class="cp" data-c="l1">نسخ</button></div>
   <div class="link" id="row2"><div><b id="l2t">شاشة الموظف: تفتح بالرمز السري</b><a id="l2" target="_blank"></a></div><button class="cp" data-c="l2">نسخ</button></div>
+  <div class="link" id="row3"><div><b>لوحة التحكم: أسعارك وعروضك ومواسمك بنفسك</b><a id="l3" target="_blank"></a></div><button class="cp" data-c="l3">نسخ</button></div>
+  <div class="link" id="row4"><div><b id="l4t">باركودات الطاولات: اطبعها وحطها على كل طاولة</b><a id="l4" target="_blank"></a></div><button class="cp" data-c="l4">نسخ</button></div>
   <p class="tip">🔒 الرمز السري يوصلك برسالة منفصلة. لا تشاركه إلا مع موظفينك.</p>
 </section>
 
@@ -124,20 +126,22 @@ footer{text-align:center;color:var(--m);font-size:.85rem;margin-top:24px}
 // الإعدادات تجي من الرابط: ?n=اسم المحل&site=رابط الموقع&staff=رابط شاشة الموظف&type=cafe|clinic
 const q=new URLSearchParams(location.search);
 const type=q.get('type')||'cafe';
-const PRE={cafe:{n:'سُرى',site:'https://ghadi3.github.io/sura-cafe/',staff:'https://ghadi3.github.io/sura-cafe/cashier.html'},
+const PRE={cafe:{n:'سُرى',site:'https://ghadi3.github.io/sura-cafe/',staff:'https://ghadi3.github.io/sura-cafe/cashier.html',admin:'https://ghadi3.github.io/sura-cafe/admin.html',qr:'https://ghadi3.github.io/sura-cafe/qr.html'},
            clinic:{n:'عيادات رونق',site:'https://ghadi3.github.io/rukn-demos/clinic/',staff:'https://ghadi3.github.io/rukn-demos/clinic/reception.html'}}[type]||{};
-const n=q.get('n')||PRE.n, site=q.get('site')||PRE.site, staff=q.get('staff')||PRE.staff;
+const n=q.get('n')||PRE.n, site=q.get('site')||PRE.site, staff=q.get('staff')||PRE.staff, admin=q.get('admin')||PRE.admin, qr=q.get('qr')||PRE.qr;
 const $=s=>document.querySelectorAll(s);
 $('.nm').forEach(e=>e.textContent=n);
 document.title='دليل موقع '+n+' · ركن';
 const set=(id,u)=>{const a=document.getElementById(id);a.href=u;a.textContent=u.replace(/^https?:\/\//,'')};
 set('l1',site);
 if(staff){set('l2',staff)}else document.getElementById('row2').remove();
+if(admin){set('l3',admin)}else document.getElementById('row3').remove();
+if(qr){set('l4',qr)}else document.getElementById('row4').remove();
 if(type==='clinic')document.getElementById('l2t').textContent='شاشة الاستقبال: تفتح بالرمز السري';
 let dom='';try{dom=new URL(staff||site).host}catch(e){}
 $('.dom').forEach(e=>e.textContent=dom);
 $('.ico').forEach(e=>{e.src=new URL('icon.png',site).href;e.onerror=()=>e.src='https://ghadi3.github.io/sura-cafe/rukn/icon.png'});
-const DAILY={cafe:['افتح أيقونة الكاشير أول الدوام، وخلّ الصوت شغّال عشان ينبهك بكل طلب جديد.','لما يجهز الطلب اضغط "جاهز"، ويرن جوال الزبون وتوصله رسالة واتساب.','للتوصيل اضغط "سلّمته للمندوب" بعد ما يطلع.','كل الطلبات تنحفظ في جدول قوقل اللي في إيميلك، ترجع لها أي وقت.'],
+const DAILY={cafe:['افتح أيقونة الكاشير أول الدوام، وخلّ الصوت شغّال عشان ينبهك بكل طلب جديد.','لما يجهز الطلب اضغط "جاهز"، ويرن جوال الزبون وتوصله رسالة واتساب.','للتوصيل اضغط "سلّمته للمندوب" بعد ما يطلع.','كل الطلبات تنحفظ في جدول قوقل اللي في إيميلك، ترجع لها أي وقت.','تبي تغيّر سعر، أو صنف خلص، أو عندك عرض أو موسم؟ افتح أيقونة لوحة التحكم وعدّله بنفسك، ويتحدث الموقع على طول.'],
              clinic:['افتح أيقونة الاستقبال أول الدوام، ويطلع لك جدول مواعيد اليوم.','لما يوصل المريض اضغط "وصل"، ولما يجي دوره اضغط "نادِه" ويرن جواله.','ابحث عن أي موعد باسم المريض أو جواله أو رقم الحجز.','أرسل التذكير بضغطة، ومعه موقع العيادة.']};
 document.getElementById('dl').innerHTML=(DAILY[type]||DAILY.cafe).map(t=>'<li>'+t+'</li>').join('');
 document.getElementById('wa').href='https://wa.me/966507409049?text='+encodeURIComponent('📌 ركن · دعم عميل ('+n+')\nالسلام عليكم، ');
