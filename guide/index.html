@@ -126,7 +126,7 @@ footer{text-align:center;color:var(--m);font-size:.85rem;margin-top:24px}
 // الإعدادات تجي من الرابط: ?n=اسم المحل&site=رابط الموقع&staff=رابط شاشة الموظف&type=cafe|clinic
 const q=new URLSearchParams(location.search);
 const type=q.get('type')||'cafe';
-const PRE={cafe:{n:'سُرى',site:'https://ghadi3.github.io/sura-cafe/',staff:'https://ghadi3.github.io/sura-cafe/cashier.html',admin:'https://ghadi3.github.io/sura-cafe/admin.html',qr:'https://ghadi3.github.io/sura-cafe/qr.html'},
+const PRE={cafe:{n:'سُرى',site:'https://ghadi3.github.io/sura-cafe/',staff:'https://ghadi3.github.io/sura-cafe/admin.html',panel:1},
            clinic:{n:'عيادات رونق',site:'https://ghadi3.github.io/rukn-demos/clinic/',staff:'https://ghadi3.github.io/rukn-demos/clinic/reception.html'}}[type]||{};
 const n=q.get('n')||PRE.n, site=q.get('site')||PRE.site, staff=q.get('staff')||PRE.staff, admin=q.get('admin')||PRE.admin, qr=q.get('qr')||PRE.qr;
 const $=s=>document.querySelectorAll(s);
@@ -138,10 +138,11 @@ if(staff){set('l2',staff)}else document.getElementById('row2').remove();
 if(admin){set('l3',admin)}else document.getElementById('row3').remove();
 if(qr){set('l4',qr)}else document.getElementById('row4').remove();
 if(type==='clinic')document.getElementById('l2t').textContent='شاشة الاستقبال: تفتح بالرمز السري';
+if(PRE.panel&&!q.get('staff'))document.getElementById('l2t').textContent='لوحة '+n+': الطلبات والأسعار والعروض والمواسم، برمزك السري';
 let dom='';try{dom=new URL(staff||site).host}catch(e){}
 $('.dom').forEach(e=>e.textContent=dom);
 $('.ico').forEach(e=>{e.src=new URL('icon.png',site).href;e.onerror=()=>e.src='https://ghadi3.github.io/sura-cafe/rukn/icon.png'});
-const DAILY={cafe:['افتح أيقونة الكاشير أول الدوام، وخلّ الصوت شغّال عشان ينبهك بكل طلب جديد.','لما يجهز الطلب اضغط "جاهز"، ويرن جوال الزبون وتوصله رسالة واتساب.','للتوصيل اضغط "سلّمته للمندوب" بعد ما يطلع.','كل الطلبات تنحفظ في جدول قوقل اللي في إيميلك، ترجع لها أي وقت.','تبي تغيّر سعر، أو صنف خلص، أو عندك عرض أو موسم؟ افتح أيقونة لوحة التحكم وعدّله بنفسك، ويتحدث الموقع على طول.'],
+const DAILY={cafe:['افتح أيقونة لوحة '+n+' أول الدوام على تبويب "الطلبات"، وخلّ الصوت شغّال عشان ينبهك بكل طلب جديد.','لما يجهز الطلب اضغط "جاهز"، ويرن جوال الزبون وتوصله رسالة واتساب.','للتوصيل اضغط "سلّمته للمندوب" بعد ما يطلع.','تبي تغيّر سعر، أو صنف خلص، أو عندك عرض أو موسم؟ من نفس اللوحة، تبويب الأصناف أو العروض أو الموسم.','باركودات الطاولات تطبعها مرة وحدة من زر "🔳 الباركود" في اللوحة.','لو عندك كاشير، يدخل برمز خاص فيه يفتح له الطلبات بس.'],
              clinic:['افتح أيقونة الاستقبال أول الدوام، ويطلع لك جدول مواعيد اليوم.','لما يوصل المريض اضغط "وصل"، ولما يجي دوره اضغط "نادِه" ويرن جواله.','ابحث عن أي موعد باسم المريض أو جواله أو رقم الحجز.','أرسل التذكير بضغطة، ومعه موقع العيادة.']};
 document.getElementById('dl').innerHTML=(DAILY[type]||DAILY.cafe).map(t=>'<li>'+t+'</li>').join('');
 document.getElementById('wa').href='https://wa.me/966507409049?text='+encodeURIComponent('📌 ركن · دعم عميل ('+n+')\nالسلام عليكم، ');
