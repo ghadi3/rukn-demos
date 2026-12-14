@@ -45,7 +45,8 @@ function slotsFor() { const out = []; for (const [a, b] of SHIFTS) for (let h = 
 function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 const FN = ['نورة', 'عبدالله', 'ريم', 'فهد', 'سارة', 'خالد', 'لمى', 'تركي', 'هيا', 'ماجد', 'جود', 'سلمان', 'منيرة', 'نايف', 'شهد', 'بندر'];
 const LN = ['الشهري', 'القحطاني', 'العسيري', 'الغامدي', 'الحربي', 'الدوسري', 'العتيبي', 'الزهراني'];
-function fakeBooked(date, doc, time) { return hash(date + doc + time) % 3 === 0; }
+// ما فيه مواعيد وهمية: الجدول يعرض الحجوزات الحقيقية بس
+function fakeBooked(date, doc, time) { return false; }
 function fakeAppt(date, doc, time) {
   const h = hash(date + doc + time), sv = SVCS.filter(s => s.dept === DOCS.find(d => d.id === doc).dept);
   return { no: 'R-' + (10000 + h % 90000), date, time, doc, svc: sv[h % sv.length].id, name: FN[h % FN.length] + ' ' + LN[(h >>> 4) % LN.length],
