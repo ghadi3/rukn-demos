@@ -112,7 +112,8 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clear
 function beep(){if(!sound||!actx)return;let t=actx.currentTime;for(const f of [784,1047,1319]){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.45,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.4);t+=.16}}
 
 function appts(date){return dayAppts(date).filter(a=>dF==='all'||a.doc===dF)}
-function setSt(no,st){const D=loadDemo();D.st[no]=st;const b=D.bookings.find(x=>x.no===no);if(b)b.st=st;saveDemo(D);draw();toast(st==='عند الطبيب'?`📣 انرسل نداء للمريض ${no}`:`${no}: ${st}`)}
+let PIN='';
+function setSt(no,st){const D=loadDemo();D.st[no]=st;const b=D.bookings.find(x=>x.no===no);if(b)b.st=st;saveDemo(D);draw();if(API)apiPost({action:'set',pin:PIN,no,st}).then(j=>{if(!j.ok)toast('ما انحفظ، تأكد من النت')}).catch(()=>toast('ما انحفظ، تأكد من النت'));toast(st==='عند الطبيب'?`📣 انرسل نداء للمريض ${no}`:`${no}: ${st}`)}
 function callLink(a){const d=doc(a.doc);return `https://wa.me/${wa(a.phone)}?text=${encodeURIComponent(`🔔 ${a.name}، تفضّل دورك الحين\n🚪 غرفة ${d.room} · ${d.name}\n${CLINIC.name}`)}`}
 function wa(p){p=String(p).replace(/\D/g,'');return p.startsWith('05')?'966'+p.slice(1):p}
 
@@ -142,7 +143,9 @@ const nowEl=document.querySelector('.slot.now');if(nowEl&&!draw._scrolled){draw.
 
 function check(){const D=loadDemo(),ids=new Set(D.bookings.map(b=>b.no));if(known){const nw=[...ids].filter(x=>!known.has(x));if(nw.length){nw.forEach(x=>fresh.add(x));const b=D.bookings.find(x=>x.no===nw[0]);beep();navigator.vibrate&&navigator.vibrate([300,150,300]);toast(`🔔 حجز جديد: ${b.name} · ${dayLabel(b.date)} ${t12(b.time)}`);if(b.date!==day)day=b.date}}const prev=knownSt;knownSt={};for(const b of D.bookings){const st=D.st[b.no]||b.st;knownSt[b.no]=st;if(prev[b.no]&&prev[b.no]!==st){if(st==='وصل'&&b.self){fresh.add(b.no);beep();toast(`✋ وصل: ${b.name} · ${t12(b.time)}`);if(b.date!==day)day=b.date}if(st==='ملغي'&&b.cx){beep();toast(`❌ ألغى موعده: ${b.name} · ${dayLabel(b.date)} ${t12(b.time)}`)}}}
 known=ids;draw()}
-window.addEventListener('storage',e=>{if(e.key===LS)check()});setInterval(check,4000);setInterval(draw,60000);
+// مع النظام: نجيب كل المواعيد من الشيت كل 4 ثواني (نسخة خاصة بالاستقبال، منفصلة عن حجوزات الجهاز)
+async function sync(){if(!API)return check();try{const j=await apiGet({action:'all',pin:PIN});if(j.ok){saveDemo({bookings:j.rows,st:{}});check()}}catch(e){}}
+window.addEventListener('storage',e=>{if(e.key===LS&&!API)check()});setInterval(sync,4000);setInterval(draw,60000);
 
 $('list').onclick=e=>{const w=e.target.closest('a[data-wa]');if(w){sentWa.add(w.dataset.wa);setTimeout(draw,300);return}const rv=e.target.closest('a[data-rv]');if(rv){sentRv.add(rv.dataset.rv);setTimeout(draw,300);return}const b=e.target.closest('button[data-st]');if(!b)return;
 if(b.dataset.st==='لم يحضر'&&!confirm('تسجّله لم يحضر؟'))return;fresh.delete(b.dataset.no);if(b.dataset.st==='عند الطبيب'){const a=appts(day).find(x=>x.no===b.dataset.no);if(a){window.open(callLink(a),'_blank');sentCall.add(a.no)}}setSt(b.dataset.no,b.dataset.st)};
@@ -168,9 +171,14 @@ $('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);$('today').onclic
 $('snd').onclick=()=>{sound=!sound;$('snd').setAttribute('aria-pressed',sound);$('snd').textContent=sound?'🔔 الصوت':'🔕 الصوت';if(sound)beep()};
 $('hideFree').onclick=()=>{hideFree=!hideFree;$('hideFree').setAttribute('aria-pressed',hideFree);draw()};
 $('out').onclick=()=>{$('app').hidden=true;$('gate').hidden=false;$('pin').value=''};
-$('pinForm').onsubmit=async e=>{e.preventDefault();if($('pin').value.trim()!=='1234'){$('perr').textContent='الرمز غلط';return}
+if(API){const h=document.querySelector('#gate .hint');if(h)h.innerHTML='تبي تجرّب شاشة الاستقبال؟ <a href="https://wa.me/966507409049?text=%F0%9F%93%8C%20%D8%B1%D9%83%D9%86%20%C2%B7%20%D8%B7%D9%84%D8%A8%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D8%B3%D8%AA%D9%82%D8%A8%D8%A7%D9%84%20%D8%B1%D9%88%D9%86%D9%82%0A%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%AC%D8%B1%D8%A8%20%D8%B4%D8%A7%D8%B4%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D8%A8%D8%A7%D9%84" target="_blank" rel="noopener">كلّمنا واتساب</a> ونعطيك رمز تجربة'}
+$('pinForm').onsubmit=async e=>{e.preventDefault();const pv=$('pin').value.trim();
+if(API){$('perr').textContent='جاري التحقق…';let j={};try{j=await apiGet({action:'role',pin:pv})}catch(x){$('perr').textContent='ما قدرنا نتصل، تأكد من النت';return}
+  if(!j.ok){$('perr').textContent='الرمز غلط';return}PIN=pv;LS='rawnaq-staff';$('perr').textContent='';
+  const dm=document.querySelector('.demo');if(dm){dm.hidden=j.role!=='demo';dm.textContent='وضع التجربة: هذي حجوزات حقيقية من الموقع، حرّكها وشوف كيف تتغير عند المريض في صفحة "موعدي". الأسماء والجوالات مخفية.'}}
+else if(pv!=='1234'){$('perr').textContent='الرمز غلط';return}
 try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(x){}beep();try{wl=await navigator.wakeLock.request('screen')}catch(x){}
-$('gate').hidden=true;$('app').hidden=false;check()};
+$('gate').hidden=true;$('app').hidden=false;sync()};
 }
 </script>
 </body>

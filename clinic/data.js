@@ -53,10 +53,20 @@ function fakeAppt(date, doc, time) {
     phone: '05' + String(10000000 + h % 89999999), isNew: h % 4 === 0, ins: h % 3 === 0, note: '', st: 'مؤكد', fake: true };
 }
 
-const LS = 'rawnaq-demo';
+// ⚙️ رابط سكربت قوقل للعيادة. فاضي = نموذج يحفظ في الجهاز بس
+const API = '';
+let LS = 'rawnaq-demo';
+let TAKEN = null; const QI = {};
+async function apiGet(o) { const r = await fetch(API + '?' + new URLSearchParams(o), { cache: 'no-store' }); return JSON.parse(await r.text()); }
+async function apiPost(o) { const r = await fetch(API, { method: 'POST', body: JSON.stringify(o) }); return JSON.parse(await r.text()); }
+// الأوقات المحجوزة من النظام (بدون أسماء)
+async function syncTaken() { if (!API) return false; try { const j = await apiGet({ action: 'taken' }); if (j.ok) { TAKEN = j.rows; return true } } catch (e) { } return false; }
+// حجز المريض من النظام: نحدّث نسخته في جهازه، ومكانه في الطابور
+function upsertMine(b) { const D = loadDemo(), i = D.bookings.findIndex(x => x.no === b.no); if (i >= 0) D.bookings[i] = { ...D.bookings[i], ...b }; else D.bookings.push(b); D.st[b.no] = b.st; saveDemo(D); }
+async function syncVisit(no, ph) { if (!API || !no) return false; try { const j = await apiGet({ action: 'visit', no, ph }); if (j.ok) { upsertMine(j.b); QI[no] = { ahead: j.ahead, busy: j.busy }; return true } } catch (e) { } return false; }
 function loadDemo() { try { return JSON.parse(localStorage.getItem(LS)) || { bookings: [], st: {} }; } catch (e) { return { bookings: [], st: {} }; } }
 function saveDemo(d) { try { localStorage.setItem(LS, JSON.stringify(d)); } catch (e) { } }
-function isTaken(date, doc, time) { if (fakeBooked(date, doc, time)) return true; return loadDemo().bookings.some(b => b.date === date && b.doc === doc && b.time === time && b.st !== 'ملغي'); }
+function isTaken(date, doc, time) { if (fakeBooked(date, doc, time)) return true; if (TAKEN && TAKEN.some(b => b.date === date && b.doc === doc && b.time === time)) return true; return loadDemo().bookings.some(b => b.date === date && b.doc === doc && b.time === time && b.st !== 'ملغي'); }
 
 const EN_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -79,7 +89,7 @@ function queueAhead(b) {
 
 function updBooking(no, f) { const D = loadDemo(), b = D.bookings.find(x => x.no === no); if (!b) return null; f(b); if (b.st) D.st[no] = b.st; saveDemo(D); return b; }
 // مكانك في الطابور: كم مريض واصل قبلك عند نفس الطبيب، وهل الطبيب مشغول
-function queueInfo(bk) { const D = loadDemo(), stOf = a => D.st[a.no] || a.st; const all = [];
+function queueInfo(bk) { if (QI[bk.no]) return QI[bk.no]; const D = loadDemo(), stOf = a => D.st[a.no] || a.st; const all = [];
   for (const t of slotsFor()) if (fakeBooked(bk.date, bk.doc, t)) all.push(fakeAppt(bk.date, bk.doc, t));
   for (const b of D.bookings) if (b.date === bk.date && b.doc === bk.doc) all.push(b);
   const ahead = all.filter(a => a.no !== bk.no && stOf(a) === 'وصل' && a.time <= bk.time).length;

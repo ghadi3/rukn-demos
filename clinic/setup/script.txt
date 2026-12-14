@@ -1,0 +1,152 @@
+// نظام عيادات رونق - الإصدار 1
+// الحجوزات + شاشة الاستقبال + صفحة "موعدي" للمريض
+// السكربت يعرف شيته لحاله (الشيت اللي فتحته منه)
+
+// ===== الرموز =====
+var RECEPTION_PIN = "";   // رمز الاستقبال: يشوف كل المواعيد ويحركها. مثال: "4826"
+// رمز التجربة: تعطيه بس لمن يكلمك ويبي يجرب. يشوف المواعيد ويحركها، والأسماء والجوالات مخفية.
+// غيّره كل فترة. وفاضي "" = ما فيه تجربة (مثل نسخ العملاء)
+var DEMO_PIN = "";
+
+var STATUSES = ["مؤكد", "وصل", "عند الطبيب", "انتهى", "لم يحضر", "ملغي"];
+// الأعمدة: رقم الحجز، وقت الحجز، التاريخ، الوقت، الطبيب، الخدمة، الاسم، الجوال، أول زيارة، تأمين، ملاحظة، الحالة، وصل بنفسه، ألغى بنفسه
+var HEAD = ["رقم الحجز", "وقت الحجز", "التاريخ", "الوقت", "الطبيب", "الخدمة", "الاسم", "الجوال", "أول زيارة", "تأمين", "ملاحظة", "الحالة", "وصل بنفسه", "ألغى بنفسه"];
+
+function ss() { return SpreadsheetApp.getActiveSpreadsheet(); }
+function sh() {
+  var s = ss().getSheets()[0];
+  if (s.getLastRow() === 0) { s.appendRow(HEAD); s.setFrozenRows(1); }
+  return s;
+}
+function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function clean(v, n) { var s = String(v == null ? "" : v).slice(0, n || 300); if (/^[=+\-@]/.test(s)) s = "'" + s; return s; }
+function txt(v) { return v instanceof Date ? Utilities.formatDate(v, ss().getSpreadsheetTimeZone(), "yyyy-MM-dd") : String(v == null ? "" : v).replace(/^'/, ""); }
+function hm(v) { return v instanceof Date ? Utilities.formatDate(v, ss().getSpreadsheetTimeZone(), "HH:mm") : String(v == null ? "" : v).replace(/^'/, ""); }
+function today(off) { var d = new Date(); d.setDate(d.getDate() + (off || 0)); return Utilities.formatDate(d, ss().getSpreadsheetTimeZone(), "yyyy-MM-dd"); }
+
+function role(pin) {
+  pin = String(pin || "");
+  if (!pin) return null;
+  if (RECEPTION_PIN && pin === RECEPTION_PIN) return "reception";
+  if (DEMO_PIN && pin === DEMO_PIN) return "demo";
+  return null;
+}
+
+// كل الصفوف كحجوزات
+function all() {
+  var s = sh(), n = s.getLastRow(); if (n < 2) return [];
+  var v = s.getRange(2, 1, n - 1, 14).getValues(), out = [];
+  for (var i = 0; i < v.length; i++) {
+    var x = v[i]; if (!x[0]) continue;
+    out.push({ i: i + 2, no: txt(x[0]), t: x[1] instanceof Date ? x[1].getTime() : 0, date: txt(x[2]), time: hm(x[3]), doc: txt(x[4]), svc: txt(x[5]),
+      name: txt(x[6]), phone: txt(x[7]), isNew: x[8] === true || x[8] === "نعم", ins: x[9] === true || x[9] === "نعم", note: txt(x[10]),
+      st: txt(x[11]) || "مؤكد", self: Number(x[12]) || 0, cx: Number(x[13]) || 0 });
+  }
+  return out;
+}
+function pub(b) { var c = {}; for (var k in b) if (k !== "i") c[k] = b[k]; return c; }
+function taken(list, date, doc, time, except) {
+  for (var i = 0; i < list.length; i++) { var b = list[i]; if (b.date === date && b.doc === doc && b.time === time && b.st !== "ملغي" && b.no !== except) return true; }
+  return false;
+}
+function mine(list, no, ph) {
+  for (var i = 0; i < list.length; i++) if (list[i].no === no && list[i].phone.slice(-4) === String(ph || "")) return list[i];
+  return null;
+}
+function setCol(row, col, val) { sh().getRange(row, col).setValue(val); }
+
+function doGet(e) {
+  var p = (e && e.parameter) || {}, a = p.action;
+  if (!a) return ContentService.createTextOutput("نظام رونق شغال ✓ v1");
+
+  // الأوقات المحجوزة (بدون أي بيانات شخصية) لصفحة الحجز
+  if (a === "taken") {
+    var from = today(-1), rows = [], L = all();
+    for (var i = 0; i < L.length; i++) if (L[i].date >= from && L[i].st !== "ملغي") rows.push({ date: L[i].date, doc: L[i].doc, time: L[i].time });
+    return out({ ok: true, rows: rows });
+  }
+
+  // صفحة "موعدي": برقم الحجز وآخر 4 أرقام من الجوال
+  if (a === "visit") {
+    var L2 = all(), b = mine(L2, p.no, p.ph);
+    if (!b) return out({ ok: false });
+    var ahead = 0, busy = false;
+    for (var j = 0; j < L2.length; j++) {
+      var o = L2[j]; if (o.no === b.no || o.date !== b.date || o.doc !== b.doc) continue;
+      if (o.st === "وصل" && o.time <= b.time) ahead++;
+      if (o.st === "عند الطبيب") busy = true;
+    }
+    return out({ ok: true, b: pub(b), ahead: ahead, busy: busy });
+  }
+
+  // من هنا وتحت: للاستقبال فقط
+  var rl = role(p.pin);
+  if (!rl) return out({ ok: false, err: "pin" });
+  if (a === "role") return out({ ok: true, role: rl });
+  if (a === "all") {
+    var lo = today(-8), hi = today(45), L3 = all(), rows3 = [];
+    for (var k = 0; k < L3.length; k++) {
+      var c = pub(L3[k]); if (c.date < lo || c.date > hi) continue;
+      if (rl === "demo") { c.name = String(c.name).split(" ")[0]; c.phone = c.phone ? "05•••••" + c.phone.slice(-2) : ""; c.note = c.note ? "(ملاحظة مخفية في التجربة)" : ""; }
+      rows3.push(c);
+    }
+    return out({ ok: true, role: rl, rows: rows3 });
+  }
+  return out({ ok: false });
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    var d = JSON.parse(e.postData.contents), L = all();
+
+    // حجز جديد من الموقع
+    if (d.action === "book") {
+      var b = d.b || {};
+      if (!/^\d{4}-\d\d-\d\d$/.test(b.date) || !/^\d\d:\d\d$/.test(b.time) || !/^05\d{8}$/.test(String(b.phone))) return out({ ok: false, err: "bad" });
+      if (taken(L, b.date, b.doc, b.time)) return out({ ok: false, err: "taken" });
+      var no = String(b.no || ""); while (!no || L.some(function (x) { return x.no === no; })) no = "R-" + (10000 + Math.floor(Math.random() * 90000));
+      sh().appendRow([no, new Date(), "'" + b.date, "'" + b.time, clean(b.doc, 10), clean(b.svc, 10), clean(b.name, 80), "'" + clean(b.phone, 10),
+        b.isNew ? "نعم" : "", b.ins ? "نعم" : "", clean(b.note, 300), "مؤكد", "", ""]);
+      if (DEMO_PIN) cleanOld();
+      return out({ ok: true, no: no });
+    }
+
+    // المريض يغيّر موعده
+    if (d.action === "resched") {
+      var r = mine(L, d.no, d.ph);
+      if (!r || r.st !== "مؤكد") return out({ ok: false, err: "bad" });
+      if (taken(L, d.date, d.doc, d.time, r.no)) return out({ ok: false, err: "taken" });
+      sh().getRange(r.i, 3, 1, 4).setValues([["'" + d.date, "'" + d.time, clean(d.doc, 10), clean(d.svc, 10)]]);
+      return out({ ok: true });
+    }
+
+    // المريض: "وصلت العيادة" أو "إلغاء الموعد"
+    if (d.action === "pset") {
+      var m = mine(L, d.no, d.ph);
+      if (!m || m.st !== "مؤكد" || (d.st !== "وصل" && d.st !== "ملغي")) return out({ ok: false });
+      setCol(m.i, 12, d.st); setCol(m.i, d.st === "وصل" ? 13 : 14, Date.now());
+      return out({ ok: true });
+    }
+
+    // الاستقبال يغيّر الحالة
+    if (d.action === "set") {
+      if (!role(d.pin)) return out({ ok: false, err: "pin" });
+      if (STATUSES.indexOf(d.st) < 0) return out({ ok: false });
+      for (var i = 0; i < L.length; i++) if (L[i].no === d.no) { setCol(L[i].i, 12, d.st); return out({ ok: true }); }
+      return out({ ok: false });
+    }
+    return out({ ok: false });
+  } catch (err) {
+    return out({ ok: false, err: String(err) });
+  } finally { lock.releaseLock(); }
+}
+
+// نسخة التجربة بس: تمسح الحجوزات اللي تاريخها فات بأكثر من يومين
+function cleanOld() {
+  var s = sh(), L = all(), lim = today(-2);
+  for (var i = L.length - 1; i >= 0; i--) if (L[i].date && L[i].date < lim) s.deleteRow(L[i].i);
+}
+
+// شغّل هذي مرة وحدة من المحرر عشان توافق على الصلاحيات
+function authorizeOnce() { sh(); }

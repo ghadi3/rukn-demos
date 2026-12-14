@@ -459,15 +459,22 @@ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rukn//Rawnaq//AR','BEGIN:V
 $('ics').href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
 $('gcal').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${f(st)}/${f(en)}&details=${encodeURIComponent(det)}&location=${encodeURIComponent(w(CLINIC.addr,CLINIC.addr_en))}`;
 $('waEdit').href=`https://wa.me/${CLINIC.wa}?text=${encodeURIComponent('📌 رونق · تعديل أو إلغاء موعد\n'+w(`السلام عليكم، أبي أعدّل أو ألغي موعدي\nرقم الحجز: ${bk.no}\n${s.name} مع ${d.name}\n${dayLabel(bk.date)} الساعة ${t12(bk.time)}`,`Hello, I'd like to change or cancel my appointment\nBooking no.: ${bk.no}\n${s.en} with ${d.en}\n${dayLabelL(bk.date,1)} at ${t12L(bk.time,1)}`))}`}
-$('s3').onsubmit=e=>{e.preventDefault();$('e3').textContent='';
+$('s3').onsubmit=async e=>{e.preventDefault();$('e3').textContent='';
 const name=$('fName').value.trim(),ph=$('fPhone').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
 if(name.length<3)return bad('fName',w('اكتب اسمك الكامل','Enter your full name'));if(!/^05\d{8}$/.test(ph))return bad('fPhone',w('رقم الجوال لازم يبدأ بـ 05 ويكون 10 أرقام','Mobile must start with 05 and be 10 digits'));
 if(isTaken(b.date,b._doc,b.time)){$('e2').textContent=w('انحجز هالوقت قبل شوي، اختر وقت ثاني','That slot was just taken, pick another');b.time=null;step(2);draw2();return}
-if(b.resched){const r=updBooking(b.resched,x=>{x.date=b.date;x.time=b.time;x.doc=b._doc;x.svc=b.svc;x.name=name;x.phone=ph;x.st='مؤكد'});if(r){b.resched=null;last=r;showDone(r);$('s4').querySelector('h3').textContent=w('تم تغيير موعدك','Your visit was rescheduled');step(4);drawMock();return}}
+const btn=$('s3').querySelector('[type=submit],button:not([type=button])');
+// مع النظام: نتأكد من الوقت ونحفظ الحجز عند العيادة أول
+const srv=async o=>{if(!API)return {ok:true};if(btn)btn.disabled=true;try{return await apiPost(o)}catch(x){return {ok:false,err:'net'}}finally{if(btn)btn.disabled=false}};
+const taken=async j=>{if(j.err==='taken'){await syncTaken();$('e2').textContent=w('انحجز هالوقت قبل شوي، اختر وقت ثاني','That slot was just taken, pick another');b.time=null;step(2);draw2()}else $('e3').textContent=w('ما قدرنا نرسل الحجز، تأكد من النت وجرّب مرة ثانية','Could not send the booking, check your connection and try again')};
+if(b.resched){const old=findBooking(b.resched);if(old){const j=await srv({action:'resched',no:old.no,ph:old.phone.slice(-4),date:b.date,time:b.time,doc:b._doc,svc:b.svc});if(!j.ok)return taken(j)}
+const r=updBooking(b.resched,x=>{x.date=b.date;x.time=b.time;x.doc=b._doc;x.svc=b.svc;x.name=name;x.phone=ph;x.st='مؤكد'});if(API)syncTaken();if(r){b.resched=null;last=r;showDone(r);$('s4').querySelector('h3').textContent=w('تم تغيير موعدك','Your visit was rescheduled');step(4);drawMock();return}}
 const bk={no:'R-'+(10000+Math.floor(Date.now()/1000)%90000),date:b.date,time:b.time,doc:b._doc,svc:b.svc,name,phone:ph,isNew:b.isNew,ins:b.ins,note:$('fNote').value.trim().slice(0,300),st:'مؤكد',t:Date.now()};
+if(API){const j=await srv({action:'book',b:bk});if(!j.ok)return taken(j);bk.no=j.no||bk.no;syncTaken()}
 const D=loadDemo();D.bookings.push(bk);saveDemo(D);last=bk;showDone(bk);step(4);drawMock()};
 $('again').onclick=()=>{$('s3').reset();b._doc=null;last=null;open()};
 applyLang();
+if(API){$('demoN').hidden=true;syncTaken().then(()=>drawMock());setInterval(()=>syncTaken().then(()=>{drawMock();if(!$('s2')||$('s2').hidden===false)try{draw2()}catch(e){}}),30000)}
 {const q=new URLSearchParams(location.search),rn=q.get('resched'),rp=(q.get('ph')||'');const r=rn&&findBooking(rn);
 if(r&&r.phone.slice(-4)===rp&&r.st!=='ملغي'){open({dept:svc(r.svc).dept,svc:r.svc,doc:r.doc});b.resched=r.no;$('fName').value=r.name;$('fPhone').value=r.phone;$('bkT').textContent=w('غيّر موعدك','Reschedule your visit');history.replaceState(null,'',location.pathname)}}
 }
